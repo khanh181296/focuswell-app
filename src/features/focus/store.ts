@@ -9,8 +9,10 @@ import {
   type Mode,
   nextMode,
   type Session,
+  sessionDay,
   type Subject,
   type SubjectColor,
+  type Task,
   type TimerSettings,
 } from './model'
 
@@ -30,7 +32,15 @@ export type Timer = {
 }
 
 /** What a finished timer hands back, so the screen can celebrate */
-export type Finished = { mode: Mode; next: Mode; session: Session | null }
+export type Finished = {
+  mode: Mode
+  next: Mode
+  session: Session | null
+  /** The day's goal was reached by this session; it joins the bright days */
+  brightDay: boolean
+  /** The active task just reached its estimate */
+  taskDone: boolean
+}
 
 /** Sessions kept on the device; about ten years of heavy daily use */
 const MAX_SESSIONS = 20_000
@@ -50,6 +60,10 @@ type FocusState = {
   sessions: Session[]
   subjects: Subject[]
   subjectId: string | null
+  tasks: Task[]
+  activeTaskId: string | null
+  /** Days (YYYY-MM-DD) the daily goal was reached, kept even if the goal changes later */
+  brightDays: string[]
   start: (now?: number) => void
   pause: (now?: number) => void
   reset: () => void
@@ -62,6 +76,16 @@ type FocusState = {
   saveSubject: (subject: { id?: string; name: string; color: SubjectColor }) => string
   deleteSubject: (id: string) => void
   deleteSession: (id: string) => void
+  saveTask: (task: {
+    id?: string
+    title: string
+    estimate: number
+    subjectId: string | null
+  }) => string
+  toggleTask: (id: string) => void
+  deleteTask: (id: string) => void
+  /** The task the next focus runs go to; it brings its subject along */
+  setActiveTask: (id: string | null) => void
 }
 
 const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`
@@ -74,6 +98,9 @@ export const useFocusStore = create<FocusState>()(
       sessions: [],
       subjects: [],
       subjectId: null,
+      tasks: [],
+      activeTaskId: null,
+      brightDays: [],
 
       start: (now = Date.now()) => {
         const { timer, settings } = get()
@@ -111,25 +138,48 @@ export const useFocusStore = create<FocusState>()(
       settle: (now = Date.now()) => {
         const finished: Finished[] = []
         let { timer } = get()
-        const { settings, subjectId } = get()
+        const { settings, subjectId, activeTaskId } = get()
         const sessions: Session[] = []
+        const tasks = [...get().tasks]
+        const brightDays = [...get().brightDays]
+        const dayCount = new Map<string, number>()
+        for (const session of get().sessions) {
+          const day = sessionDay(session)
+          dayCount.set(day, (dayCount.get(day) ?? 0) + 1)
+        }
         while (timer.status === 'running' && timer.endAt != null && timer.endAt <= now) {
           const endedAt = timer.endAt
           let session: Session | null = null
           let cycle = timer.cycle
+          let brightDay = false
+          let taskDone = false
           if (timer.mode === 'focus') {
             cycle += 1
+            const taskIndex = tasks.findIndex((task) => task.id === activeTaskId && !task.completed)
             session = {
               id: newId(),
               endedAt,
               minutes: Math.round(timer.planned / 60_000),
               subjectId,
+              taskId: taskIndex >= 0 ? activeTaskId : null,
             }
             sessions.push(session)
+            if (taskIndex >= 0) {
+              const task = tasks[taskIndex]!
+              tasks[taskIndex] = { ...task, done: task.done + 1 }
+              taskDone = task.done + 1 === task.estimate
+            }
+            const day = sessionDay(session)
+            const count = (dayCount.get(day) ?? 0) + 1
+            dayCount.set(day, count)
+            if (count >= settings.dailyGoal && !brightDays.includes(day)) {
+              brightDays.push(day)
+              brightDay = true
+            }
           }
           const next = nextMode(timer.mode, cycle, settings.longEvery)
           if (timer.mode === 'long') cycle = 0
-          finished.push({ mode: timer.mode, next, session })
+          finished.push({ mode: timer.mode, next, session, brightDay, taskDone })
           // A break may run on its own while the app is closed, but never a focus session:
           // the user has to be there to focus, so a late catch-up stops before it
           const caughtUp = now - endedAt > 5000
@@ -149,6 +199,8 @@ export const useFocusStore = create<FocusState>()(
         if (finished.length > 0) {
           set((state) => ({
             timer,
+            tasks,
+            brightDays,
             sessions: [...state.sessions, ...sessions].slice(-MAX_SESSIONS),
           }))
         }
@@ -185,10 +237,65 @@ export const useFocusStore = create<FocusState>()(
           sessions: state.sessions.map((session) =>
             session.subjectId === id ? { ...session, subjectId: null } : session,
           ),
+          tasks: state.tasks.map((task) =>
+            task.subjectId === id ? { ...task, subjectId: null } : task,
+          ),
         })),
 
       deleteSession: (id) =>
         set((state) => ({ sessions: state.sessions.filter((session) => session.id !== id) })),
+
+      saveTask: ({ id, title, estimate, subjectId }) => {
+        const taskId = id ?? newId()
+        set((state) => ({
+          tasks: id
+            ? state.tasks.map((task) =>
+                task.id === id ? { ...task, title, estimate, subjectId } : task,
+              )
+            : [
+                ...state.tasks,
+                {
+                  id: taskId,
+                  title,
+                  estimate,
+                  subjectId,
+                  done: 0,
+                  completed: false,
+                  createdAt: Date.now(),
+                },
+              ],
+          // Editing the active task keeps its subject in step
+          subjectId: state.activeTaskId === taskId ? subjectId : state.subjectId,
+        }))
+        return taskId
+      },
+
+      toggleTask: (id) =>
+        set((state) => {
+          const task = state.tasks.find((item) => item.id === id)
+          const completing = task ? !task.completed : false
+          return {
+            tasks: state.tasks.map((item) =>
+              item.id === id ? { ...item, completed: !item.completed } : item,
+            ),
+            activeTaskId: completing && state.activeTaskId === id ? null : state.activeTaskId,
+          }
+        }),
+
+      deleteTask: (id) =>
+        set((state) => ({
+          tasks: state.tasks.filter((task) => task.id !== id),
+          activeTaskId: state.activeTaskId === id ? null : state.activeTaskId,
+        })),
+
+      setActiveTask: (id) =>
+        set((state) => {
+          const task = state.tasks.find((item) => item.id === id)
+          return {
+            activeTaskId: task ? id : null,
+            subjectId: task ? task.subjectId : state.subjectId,
+          }
+        }),
     }),
     {
       name: 'focus',

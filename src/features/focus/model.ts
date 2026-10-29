@@ -22,6 +22,25 @@ export const MODE_COLOR: Record<Mode, SubjectColor> = { focus: 'pink', short: 'm
 
 export type Subject = { id: string; name: string; color: SubjectColor }
 
+/** Something to get done, estimated in focus sessions */
+export type Task = {
+  id: string
+  title: string
+  /** Sessions the user expects it to take */
+  estimate: number
+  /** Focus sessions spent on it so far */
+  done: number
+  completed: boolean
+  subjectId: string | null
+  createdAt: number
+}
+
+export const TASK_ESTIMATE = { min: 1, max: 12 } as const
+
+/** Background sounds that play while focusing */
+export const AMBIENTS = ['off', 'rain', 'cafe', 'fire', 'ocean', 'white', 'brown'] as const
+export type Ambient = (typeof AMBIENTS)[number]
+
 /** A finished focus session */
 export type Session = {
   id: string
@@ -29,6 +48,8 @@ export type Session = {
   endedAt: number
   minutes: number
   subjectId: string | null
+  /** The task it went to, if any */
+  taskId?: string | null
 }
 
 export type TimerSettings = {
@@ -44,6 +65,7 @@ export type TimerSettings = {
   keepAwake: boolean
   /** Daily nudge time, "HH:MM" */
   remindAt: string
+  ambient: Ambient
 }
 
 export const DEFAULT_SETTINGS: TimerSettings = {
@@ -56,6 +78,7 @@ export const DEFAULT_SETTINGS: TimerSettings = {
   autoFocus: false,
   keepAwake: true,
   remindAt: '19:00',
+  ambient: 'off',
 }
 
 /** Allowed ranges and steps for the settings steppers */

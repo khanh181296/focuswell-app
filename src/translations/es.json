@@ -207,10 +207,7 @@
       "writing": "Escritura",
       "exam": "Exámenes",
       "music": "Práctica musical"
-    },
-    "deckHint": "A continuación · desliza para cambiar",
-    "deckAdd": "A continuación · toca para añadir temas",
-    "swipeHint": "Desliza a la izquierda o derecha para cambiar de tema"
+    }
   },
   "colors": {
     "pink": "Rosa",
@@ -263,5 +260,75 @@
     "open": "Abrir menú",
     "dawn": "Cambiar a amanecer",
     "night": "Cambiar a noche"
+  },
+  "tasks": {
+    "title": "Tareas",
+    "free": "Enfoque libre",
+    "progress": "{{done}}/{{estimate}} sesiones",
+    "deckHint": "A continuación · desliza para cambiar",
+    "deckAdd": "A continuación · toca para añadir una tarea",
+    "swipeHint": "Desliza a la izquierda o derecha para cambiar de tarea",
+    "editHint": "Abre la tarea para editarla",
+    "focusOn": "Enfocarse en {{title}}",
+    "active": "Ahora",
+    "focus": "Enfocar",
+    "emptyTitle": "Tu lista está vacía",
+    "emptyBody": "Añade lo que tienes que hacer y cuántas sesiones debería llevar.",
+    "completed_one": "{{count}} hecha",
+    "completed_other": "{{count}} hechas",
+    "showAll": "Ver todas",
+    "add": "Añadir tarea",
+    "edit": "Editar tarea",
+    "titleRequired": "Escribe en qué consiste la tarea",
+    "saved": "Tarea guardada",
+    "deleteTitle": "¿Eliminar esta tarea?",
+    "deleteBody": "Sus sesiones pasadas siguen en tus estadísticas.",
+    "name": "Tarea",
+    "placeholder": "Repasar el tema 3, escribir el informe…",
+    "estimate": "¿Cuántas sesiones?",
+    "sessions_one": "{{count}} sesión",
+    "sessions_other": "{{count}} sesiones",
+    "about": "Unos {{time}} de enfoque",
+    "estimateReached": "Llegaste a tu estimación. ¡Márcala cuando la termines!"
+  },
+  "ambient": {
+    "title": "Sonido de enfoque",
+    "hint": "Suena mientras te enfocas. Toca uno para escucharlo.",
+    "choose": "Añadir un sonido",
+    "off": "Silencio",
+    "rain": "Lluvia",
+    "cafe": "Cafetería",
+    "fire": "Fogata",
+    "ocean": "Océano",
+    "white": "Ruido blanco",
+    "brown": "Ruido marrón"
+  },
+  "sky": {
+    "title": "Tu cielo",
+    "count": "{{count}} de {{total}} constelaciones",
+    "brightDays_one": "{{count}} día brillante (meta de {{goal}} sesiones)",
+    "brightDays_other": "{{count}} días brillantes (meta de {{goal}} sesiones)",
+    "next_one": "Falta {{count}} día brillante para desbloquear {{name}}",
+    "next_other": "Faltan {{count}} días brillantes para desbloquear {{name}}",
+    "all": "Tienes todas las constelaciones. ¡Qué cielo!",
+    "unlockedAt_one": "Tras {{count}} día",
+    "unlockedAt_other": "Tras {{count}} días",
+    "needs_one": "Necesita {{count}} día",
+    "needs_other": "Necesita {{count}} días",
+    "unlocked": "Nueva constelación: {{name}} ✦",
+    "names": {
+      "crux": "Cruz del Sur",
+      "cassiopeia": "Casiopea",
+      "lyra": "Lira",
+      "cygnus": "Cisne",
+      "aquila": "Águila",
+      "taurus": "Tauro",
+      "gemini": "Géminis",
+      "orion": "Orión",
+      "leo": "Leo",
+      "ursaMajor": "Osa Mayor",
+      "scorpius": "Escorpio",
+      "draco": "Dragón"
+    }
   }
 }

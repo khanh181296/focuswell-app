@@ -140,3 +140,44 @@ describe('focus timer edge cases', () => {
     expect(store().timer).toMatchObject({ mode: 'focus', cycle: 0 })
   })
 })
+
+describe('tasks and bright days', () => {
+  beforeEach(() => useFocusStore.setState({ tasks: [], activeTaskId: null, brightDays: [] }))
+
+  it('counts finished sessions towards the active task and flags the estimate', () => {
+    const id = store().saveTask({ title: 'Chapter 3', estimate: 2, subjectId: 'maths' })
+    store().setActiveTask(id)
+    expect(store().subjectId).toBe('maths')
+    store().start(T0)
+    expect(store().settle(T0 + 25 * MIN)[0]).toMatchObject({ taskDone: false })
+    store().setMode('focus')
+    store().start(T0 + 30 * MIN)
+    expect(store().settle(T0 + 55 * MIN)[0]).toMatchObject({ taskDone: true })
+    expect(store().tasks[0]).toMatchObject({ done: 2 })
+    expect(store().sessions.every((session) => session.taskId === id)).toBe(true)
+  })
+
+  it('completing the active task frees the next run', () => {
+    const id = store().saveTask({ title: 'Report', estimate: 1, subjectId: null })
+    store().setActiveTask(id)
+    store().toggleTask(id)
+    expect(store().activeTaskId).toBeNull()
+    store().toggleTask(id)
+    expect(store().tasks[0]!.completed).toBe(false)
+    store().deleteTask(id)
+    expect(store().tasks).toEqual([])
+  })
+
+  it('marks a bright day once, when the daily goal is reached', () => {
+    store().updateSettings({ dailyGoal: 2, autoBreak: false })
+    store().start(T0)
+    expect(store().settle(T0 + 25 * MIN)[0]!.brightDay).toBe(false)
+    store().setMode('focus')
+    store().start(T0 + 30 * MIN)
+    expect(store().settle(T0 + 55 * MIN)[0]!.brightDay).toBe(true)
+    store().setMode('focus')
+    store().start(T0 + 60 * MIN)
+    expect(store().settle(T0 + 85 * MIN)[0]!.brightDay).toBe(false)
+    expect(store().brightDays).toEqual(['2026-10-29'])
+  })
+})

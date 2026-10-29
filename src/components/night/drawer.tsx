@@ -3,10 +3,12 @@ import { router, usePathname } from 'expo-router'
 import {
   ChartColumnBig,
   Crown,
+  ListTodo,
   type LucideIcon,
   Menu,
   Moon,
   Settings2,
+  Sparkles,
   Sun,
   Tag,
   Timer,
@@ -43,7 +45,7 @@ const closeDrawer = () => useDrawer.setState({ open: false })
 const hideDrawer = () => useDrawer.setState({ shown: false })
 
 type Item = {
-  href: '/' | '/stats' | '/settings' | '/subjects' | '/premium'
+  href: '/' | '/tasks' | '/stats' | '/sky' | '/settings' | '/subjects' | '/premium'
   label: string
   icon: LucideIcon
 }
@@ -92,7 +94,9 @@ export function DrawerHost() {
 
   const items: Item[] = [
     { href: '/', label: t('tabs.focus'), icon: Timer },
+    { href: '/tasks', label: t('tasks.title'), icon: ListTodo },
     { href: '/stats', label: t('tabs.stats'), icon: ChartColumnBig },
+    { href: '/sky', label: t('sky.title'), icon: Sparkles },
     { href: '/subjects', label: t('subjects.title'), icon: Tag },
     { href: '/settings', label: t('tabs.settings'), icon: Settings2 },
     { href: '/premium', label: t('settings.premium', { app: BRAND.name }), icon: Crown },
@@ -103,8 +107,8 @@ export function DrawerHost() {
     if (href === pathname) return
     playEffect('tap')
     // Main screens swap in place; extras open on top so Back returns here
-    if (href === '/' || href === '/stats' || href === '/settings') router.navigate(href)
-    else router.push(href)
+    if (href === '/subjects' || href === '/premium') router.push(href)
+    else router.navigate(href)
   }
 
   return (

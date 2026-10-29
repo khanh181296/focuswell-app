@@ -207,10 +207,7 @@
       "writing": "Writing",
       "exam": "Exam prep",
       "music": "Music practice"
-    },
-    "deckHint": "Up next · swipe to switch",
-    "deckAdd": "Up next · tap to add subjects",
-    "swipeHint": "Swipe left or right to switch subject"
+    }
   },
   "colors": {
     "pink": "Pink",
@@ -263,5 +260,75 @@
     "open": "Open menu",
     "dawn": "Switch to dawn",
     "night": "Switch to night"
+  },
+  "tasks": {
+    "title": "Tasks",
+    "free": "Free focus",
+    "progress": "{{done}}/{{estimate}} sessions",
+    "deckHint": "Up next · swipe to switch",
+    "deckAdd": "Up next · tap to add a task",
+    "swipeHint": "Swipe left or right to switch task",
+    "editHint": "Opens the task to edit it",
+    "focusOn": "Focus on {{title}}",
+    "active": "Now",
+    "focus": "Focus",
+    "emptyTitle": "Nothing on your list",
+    "emptyBody": "Add what you need to get done and how many sessions it should take.",
+    "completed_one": "{{count}} done",
+    "completed_other": "{{count}} done",
+    "showAll": "Show all",
+    "add": "Add task",
+    "edit": "Edit task",
+    "titleRequired": "Write what the task is",
+    "saved": "Task saved",
+    "deleteTitle": "Delete this task?",
+    "deleteBody": "Its past sessions stay in your stats.",
+    "name": "Task",
+    "placeholder": "Revise chapter 3, write the report…",
+    "estimate": "How many sessions?",
+    "sessions_one": "{{count}} session",
+    "sessions_other": "{{count}} sessions",
+    "about": "About {{time}} of focus",
+    "estimateReached": "You hit your estimate for this task. Tick it off when it is done!"
+  },
+  "ambient": {
+    "title": "Focus sound",
+    "hint": "Plays while you focus. Tap one to listen.",
+    "choose": "Add a focus sound",
+    "off": "Silence",
+    "rain": "Rain",
+    "cafe": "Café",
+    "fire": "Campfire",
+    "ocean": "Ocean",
+    "white": "White noise",
+    "brown": "Brown noise"
+  },
+  "sky": {
+    "title": "Your sky",
+    "count": "{{count}} of {{total}} constellations",
+    "brightDays_one": "{{count}} bright day (goal of {{goal}} sessions reached)",
+    "brightDays_other": "{{count}} bright days (goal of {{goal}} sessions reached)",
+    "next_one": "{{count}} more bright day to unlock {{name}}",
+    "next_other": "{{count}} more bright days to unlock {{name}}",
+    "all": "Every constellation is yours. What a sky!",
+    "unlockedAt_one": "After {{count}} day",
+    "unlockedAt_other": "After {{count}} days",
+    "needs_one": "Needs {{count}} day",
+    "needs_other": "Needs {{count}} days",
+    "unlocked": "New constellation: {{name}} ✦",
+    "names": {
+      "crux": "Southern Cross",
+      "cassiopeia": "Cassiopeia",
+      "lyra": "Lyra",
+      "cygnus": "Cygnus",
+      "aquila": "Aquila",
+      "taurus": "Taurus",
+      "gemini": "Gemini",
+      "orion": "Orion",
+      "leo": "Leo",
+      "ursaMajor": "Ursa Major",
+      "scorpius": "Scorpius",
+      "draco": "Draco"
+    }
   }
 }

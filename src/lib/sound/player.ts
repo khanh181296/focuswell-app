@@ -4,11 +4,10 @@ import { captureError } from '../monitoring'
 import { EFFECTS, MUSIC, type MusicTrack, type SoundEffect } from './sources'
 import { useSoundPrefs } from './store'
 
-const MUSIC_VOLUME = 0.35
+const MUSIC_VOLUME = 0.5
 const FADE_MS = 450
 
 const EFFECT_VOLUME: Record<SoundEffect, number> = {
-  spin: 0.55,
   win: 0.7,
   tap: 0.35,
   add: 0.6,

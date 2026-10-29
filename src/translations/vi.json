@@ -207,10 +207,7 @@
       "writing": "Viết",
       "exam": "Ôn thi",
       "music": "Tập nhạc cụ"
-    },
-    "deckHint": "Thẻ tiếp theo · vuốt để đổi",
-    "deckAdd": "Thẻ tiếp theo · chạm để thêm chủ đề",
-    "swipeHint": "Vuốt trái hoặc phải để đổi chủ đề"
+    }
   },
   "colors": {
     "pink": "Hồng",
@@ -263,5 +260,75 @@
     "open": "Mở menu",
     "dawn": "Chuyển sang bình minh",
     "night": "Chuyển sang ban đêm"
+  },
+  "tasks": {
+    "title": "Việc cần làm",
+    "free": "Tập trung tự do",
+    "progress": "{{done}}/{{estimate}} phiên",
+    "deckHint": "Thẻ tiếp theo · vuốt để đổi",
+    "deckAdd": "Thẻ tiếp theo · chạm để thêm việc",
+    "swipeHint": "Vuốt trái hoặc phải để đổi việc",
+    "editHint": "Mở việc này để sửa",
+    "focusOn": "Tập trung vào {{title}}",
+    "active": "Đang làm",
+    "focus": "Làm",
+    "emptyTitle": "Danh sách đang trống",
+    "emptyBody": "Thêm việc cần làm và ước tính số phiên tập trung cho nó.",
+    "completed_one": "Đã xong {{count}} việc",
+    "completed_other": "Đã xong {{count}} việc",
+    "showAll": "Xem tất cả",
+    "add": "Thêm việc",
+    "edit": "Sửa việc",
+    "titleRequired": "Viết tên việc cần làm nhé",
+    "saved": "Đã lưu việc",
+    "deleteTitle": "Xoá việc này?",
+    "deleteBody": "Các phiên đã làm vẫn nằm trong thống kê.",
+    "name": "Việc cần làm",
+    "placeholder": "Ôn chương 3, viết báo cáo…",
+    "estimate": "Cần bao nhiêu phiên?",
+    "sessions_one": "{{count}} phiên",
+    "sessions_other": "{{count}} phiên",
+    "about": "Khoảng {{time}} tập trung",
+    "estimateReached": "Bạn đã làm đủ số phiên ước tính. Xong việc thì tick hoàn thành nhé!"
+  },
+  "ambient": {
+    "title": "Âm thanh tập trung",
+    "hint": "Phát khi bạn tập trung. Chạm để nghe thử.",
+    "choose": "Thêm âm thanh nền",
+    "off": "Im lặng",
+    "rain": "Mưa",
+    "cafe": "Quán cà phê",
+    "fire": "Lửa trại",
+    "ocean": "Sóng biển",
+    "white": "Tiếng ồn trắng",
+    "brown": "Tiếng ồn nâu"
+  },
+  "sky": {
+    "title": "Bầu trời của bạn",
+    "count": "{{count}}/{{total}} chòm sao",
+    "brightDays_one": "{{count}} ngày sáng (đạt mục tiêu {{goal}} phiên)",
+    "brightDays_other": "{{count}} ngày sáng (đạt mục tiêu {{goal}} phiên)",
+    "next_one": "Còn {{count}} ngày sáng nữa để mở {{name}}",
+    "next_other": "Còn {{count}} ngày sáng nữa để mở {{name}}",
+    "all": "Bạn đã có đủ mọi chòm sao. Bầu trời tuyệt quá!",
+    "unlockedAt_one": "Mở sau {{count}} ngày",
+    "unlockedAt_other": "Mở sau {{count}} ngày",
+    "needs_one": "Cần {{count}} ngày",
+    "needs_other": "Cần {{count}} ngày",
+    "unlocked": "Chòm sao mới: {{name}} ✦",
+    "names": {
+      "crux": "Nam Thập Tự",
+      "cassiopeia": "Thiên Hậu",
+      "lyra": "Thiên Cầm",
+      "cygnus": "Thiên Nga",
+      "aquila": "Thiên Ưng",
+      "taurus": "Kim Ngưu",
+      "gemini": "Song Tử",
+      "orion": "Lạp Hộ",
+      "leo": "Sư Tử",
+      "ursaMajor": "Đại Hùng",
+      "scorpius": "Bọ Cạp",
+      "draco": "Thiên Long"
+    }
   }
 }

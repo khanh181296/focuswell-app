@@ -206,10 +206,7 @@
       "writing": "執筆",
       "exam": "試験勉強",
       "music": "楽器の練習"
-    },
-    "deckHint": "次のカード · スワイプで切り替え",
-    "deckAdd": "次のカード · タップしてテーマを追加",
-    "swipeHint": "左右にスワイプしてテーマを切り替え"
+    }
   },
   "colors": {
     "pink": "ピンク",
@@ -262,5 +259,75 @@
     "open": "メニューを開く",
     "dawn": "夜明けモードへ",
     "night": "夜モードへ"
+  },
+  "tasks": {
+    "title": "タスク",
+    "free": "フリー集中",
+    "progress": "{{done}}/{{estimate}}セッション",
+    "deckHint": "次のカード · スワイプで切り替え",
+    "deckAdd": "次のカード · タップしてタスクを追加",
+    "swipeHint": "左右にスワイプしてタスクを切り替え",
+    "editHint": "タスクを開いて編集",
+    "focusOn": "{{title}}に集中",
+    "active": "進行中",
+    "focus": "集中",
+    "emptyTitle": "リストは空です",
+    "emptyBody": "やることと、かかりそうなセッション数を追加しましょう。",
+    "completed_one": "完了 {{count}}件",
+    "completed_other": "完了 {{count}}件",
+    "showAll": "すべて表示",
+    "add": "タスクを追加",
+    "edit": "タスクを編集",
+    "titleRequired": "タスクの内容を書いてください",
+    "saved": "タスクを保存しました",
+    "deleteTitle": "このタスクを削除しますか?",
+    "deleteBody": "過去のセッションは記録に残ります。",
+    "name": "タスク",
+    "placeholder": "第3章の復習、レポート作成…",
+    "estimate": "何セッション必要?",
+    "sessions_one": "{{count}}セッション",
+    "sessions_other": "{{count}}セッション",
+    "about": "約{{time}}の集中",
+    "estimateReached": "見積もりのセッション数に達しました。終わったら完了にしましょう!"
+  },
+  "ambient": {
+    "title": "集中サウンド",
+    "hint": "集中中に流れます。タップで試聴。",
+    "choose": "環境音を追加",
+    "off": "無音",
+    "rain": "雨",
+    "cafe": "カフェ",
+    "fire": "焚き火",
+    "ocean": "波",
+    "white": "ホワイトノイズ",
+    "brown": "ブラウンノイズ"
+  },
+  "sky": {
+    "title": "あなたの星空",
+    "count": "星座 {{count}}/{{total}}",
+    "brightDays_one": "輝いた日 {{count}}日(1日{{goal}}セッション達成)",
+    "brightDays_other": "輝いた日 {{count}}日(1日{{goal}}セッション達成)",
+    "next_one": "あと{{count}}日で{{name}}が解放",
+    "next_other": "あと{{count}}日で{{name}}が解放",
+    "all": "すべての星座がそろいました。見事な星空!",
+    "unlockedAt_one": "{{count}}日で解放",
+    "unlockedAt_other": "{{count}}日で解放",
+    "needs_one": "{{count}}日必要",
+    "needs_other": "{{count}}日必要",
+    "unlocked": "新しい星座:{{name}} ✦",
+    "names": {
+      "crux": "みなみじゅうじ座",
+      "cassiopeia": "カシオペヤ座",
+      "lyra": "こと座",
+      "cygnus": "はくちょう座",
+      "aquila": "わし座",
+      "taurus": "おうし座",
+      "gemini": "ふたご座",
+      "orion": "オリオン座",
+      "leo": "しし座",
+      "ursaMajor": "おおぐま座",
+      "scorpius": "さそり座",
+      "draco": "りゅう座"
+    }
   }
 }

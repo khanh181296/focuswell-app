@@ -206,10 +206,7 @@
       "writing": "글쓰기",
       "exam": "시험 준비",
       "music": "악기 연습"
-    },
-    "deckHint": "다음 카드 · 밀어서 바꾸기",
-    "deckAdd": "다음 카드 · 눌러서 주제 추가",
-    "swipeHint": "왼쪽이나 오른쪽으로 밀어 주제를 바꿔요"
+    }
   },
   "colors": {
     "pink": "분홍",
@@ -262,5 +259,75 @@
     "open": "메뉴 열기",
     "dawn": "새벽 테마로",
     "night": "밤 테마로"
+  },
+  "tasks": {
+    "title": "할 일",
+    "free": "자유 집중",
+    "progress": "{{done}}/{{estimate}}세션",
+    "deckHint": "다음 카드 · 밀어서 바꾸기",
+    "deckAdd": "다음 카드 · 눌러서 할 일 추가",
+    "swipeHint": "왼쪽이나 오른쪽으로 밀어 할 일을 바꿔요",
+    "editHint": "할 일을 열어 수정해요",
+    "focusOn": "{{title}}에 집중",
+    "active": "진행 중",
+    "focus": "집중",
+    "emptyTitle": "할 일이 없어요",
+    "emptyBody": "해야 할 일과 필요한 세션 수를 추가해 보세요.",
+    "completed_one": "완료 {{count}}개",
+    "completed_other": "완료 {{count}}개",
+    "showAll": "모두 보기",
+    "add": "할 일 추가",
+    "edit": "할 일 수정",
+    "titleRequired": "할 일을 적어 주세요",
+    "saved": "할 일을 저장했어요",
+    "deleteTitle": "이 할 일을 삭제할까요?",
+    "deleteBody": "지난 세션은 통계에 남아요.",
+    "name": "할 일",
+    "placeholder": "3단원 복습, 보고서 쓰기…",
+    "estimate": "몇 세션이 필요할까요?",
+    "sessions_one": "{{count}}세션",
+    "sessions_other": "{{count}}세션",
+    "about": "약 {{time}} 집중",
+    "estimateReached": "예상 세션을 채웠어요. 끝나면 완료로 표시하세요!"
+  },
+  "ambient": {
+    "title": "집중 사운드",
+    "hint": "집중하는 동안 재생돼요. 눌러서 들어 보세요.",
+    "choose": "배경 소리 추가",
+    "off": "무음",
+    "rain": "빗소리",
+    "cafe": "카페",
+    "fire": "모닥불",
+    "ocean": "파도",
+    "white": "화이트 노이즈",
+    "brown": "브라운 노이즈"
+  },
+  "sky": {
+    "title": "나의 하늘",
+    "count": "별자리 {{count}}/{{total}}",
+    "brightDays_one": "빛나는 날 {{count}}일 (하루 {{goal}}세션 달성)",
+    "brightDays_other": "빛나는 날 {{count}}일 (하루 {{goal}}세션 달성)",
+    "next_one": "빛나는 날 {{count}}일 더면 {{name}} 열림",
+    "next_other": "빛나는 날 {{count}}일 더면 {{name}} 열림",
+    "all": "모든 별자리를 모았어요. 멋진 하늘이에요!",
+    "unlockedAt_one": "{{count}}일 후 열림",
+    "unlockedAt_other": "{{count}}일 후 열림",
+    "needs_one": "{{count}}일 필요",
+    "needs_other": "{{count}}일 필요",
+    "unlocked": "새 별자리: {{name}} ✦",
+    "names": {
+      "crux": "남십자자리",
+      "cassiopeia": "카시오페이아자리",
+      "lyra": "거문고자리",
+      "cygnus": "백조자리",
+      "aquila": "독수리자리",
+      "taurus": "황소자리",
+      "gemini": "쌍둥이자리",
+      "orion": "오리온자리",
+      "leo": "사자자리",
+      "ursaMajor": "큰곰자리",
+      "scorpius": "전갈자리",
+      "draco": "용자리"
+    }
   }
 }

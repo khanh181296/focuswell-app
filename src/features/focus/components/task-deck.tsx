@@ -14,44 +14,54 @@ import { Text } from '@/components/ui'
 import { playEffect } from '@/lib/sound'
 import { cn } from '@/lib/utils'
 
-import { BG, type Subject } from '../model'
+import { BG, type Subject, type SubjectColor, type Task } from '../model'
 
 const SWIPE = 70
 const FLY = 420
 
 /**
- * The subject for the next run as a stack of cards. Swipe the top card away to move to the
- * next subject (or back), tap it to pick from the full list.
+ * What the next focus run is for, as a stack of cards: the open tasks plus a free focus
+ * card. Swipe the top card away to move to the next one (or back), tap it to edit the
+ * task or, on the free card, to pick a subject.
  */
-export function SubjectDeck({
+export function TaskDeck({
+  tasks,
   subjects,
+  activeTaskId,
   subjectId,
   minutes,
   onChange,
-  onPress,
+  onPressTask,
+  onPressFree,
 }: {
+  tasks: Task[]
   subjects: Subject[]
+  activeTaskId: string | null
   subjectId: string | null
   minutes: number
   onChange: (id: string | null) => void
-  onPress: () => void
+  onPressTask: (id: string) => void
+  onPressFree: () => void
 }) {
   const { t } = useTranslation()
   const x = useSharedValue(0)
-  // "No subject" is one more card in the loop
-  const deck: (Subject | null)[] = [null, ...subjects]
+  const deck: (Task | null)[] = [null, ...tasks]
   const index = Math.max(
     0,
-    deck.findIndex((item) => (item?.id ?? null) === subjectId),
+    deck.findIndex((item) => (item?.id ?? null) === activeTaskId),
   )
   const at = (offset: number) => deck[(index + offset + deck.length) % deck.length] ?? null
   const current = at(0)
+  const subjectOf = (id: string | null) => subjects.find((subject) => subject.id === id) ?? null
+  const colorOf = (task: Task | null) => subjectOf(task ? task.subjectId : subjectId)?.color ?? null
+  const freeSubject = subjectOf(subjectId)
 
   const step = (direction: 1 | -1) => {
     void Haptics.selectionAsync()
     playEffect('whoosh')
     onChange(at(direction)?.id ?? null)
   }
+  const press = () => (current ? onPressTask(current.id) : onPressFree())
 
   const pan = Gesture.Pan()
     .enabled(deck.length > 1)
@@ -71,7 +81,7 @@ export function SubjectDeck({
       })
     })
   const tap = Gesture.Tap().onEnd(() => {
-    scheduleOnRN(onPress)
+    scheduleOnRN(press)
   })
 
   const top = useAnimatedStyle(() => ({
@@ -81,18 +91,32 @@ export function SubjectDeck({
     ],
   }))
 
+  const color = colorOf(current)
+  const ink = color ? 'text-ink' : 'text-white'
+  const soft = color ? 'text-ink/70' : 'text-white/80'
+  const title = current ? current.title : (freeSubject?.name ?? t('tasks.free'))
+  const detail = current
+    ? [
+        t('tasks.progress', { done: current.done, estimate: current.estimate }),
+        subjectOf(current.subjectId)?.name,
+      ]
+        .filter(Boolean)
+        .join(' · ')
+    : t('common.minutes', { count: minutes })
+  const hint = deck.length > 1 ? t('tasks.deckHint') : t('tasks.deckAdd')
+
   return (
     <View style={{ height: 118 }} className="mx-2">
       {deck.length > 2 && (
         <Card
-          subject={at(2)}
+          color={colorOf(at(2))}
           className="opacity-50"
           style={{ transform: [{ rotate: '4deg' }], top: 14, left: 14, right: 14 }}
         />
       )}
       {deck.length > 1 && (
         <Card
-          subject={at(1)}
+          color={colorOf(at(1))}
           className="opacity-80"
           style={{ transform: [{ rotate: '-3deg' }], top: 7, left: 7, right: 7 }}
         />
@@ -101,34 +125,33 @@ export function SubjectDeck({
         <Animated.View
           accessible
           accessibilityRole="button"
-          accessibilityLabel={t('subjects.pick')}
-          accessibilityValue={{ text: current?.name ?? t('subjects.none') }}
-          accessibilityHint={deck.length > 1 ? t('subjects.swipeHint') : undefined}
+          accessibilityLabel={title}
+          accessibilityValue={{ text: detail }}
+          accessibilityHint={deck.length > 1 ? t('tasks.swipeHint') : undefined}
           accessibilityActions={
             deck.length > 1
               ? [{ name: 'increment' }, { name: 'decrement' }, { name: 'activate' }]
-              : undefined
+              : [{ name: 'activate' }]
           }
           onAccessibilityAction={(event) => {
-            if (event.nativeEvent.actionName === 'activate') onPress()
+            if (event.nativeEvent.actionName === 'activate') press()
             else step(event.nativeEvent.actionName === 'increment' ? 1 : -1)
           }}
           style={[{ position: 'absolute', left: 0, right: 0, top: 0, height: 96 }, top]}
         >
-          <Card subject={current} className="relative">
-            <Text variant="caption" className={current ? 'text-ink/70' : 'text-white/80'}>
-              {deck.length > 1 ? t('subjects.deckHint') : t('subjects.deckAdd')}
+          <Card color={color} className="relative">
+            <Text variant="caption" numberOfLines={1} className={soft}>
+              {hint}
             </Text>
-            <Text
-              variant="h3"
-              numberOfLines={1}
-              className={cn('mt-1 text-xl', current ? 'text-ink' : 'text-white')}
-            >
-              {current?.name ?? t('subjects.none')}
+            <Text variant="h3" numberOfLines={1} className={cn('mt-1 text-xl', ink)}>
+              {title}
             </Text>
-            <Text variant="caption" className={current ? 'text-ink/70' : 'text-white/80'}>
-              {t('common.minutes', { count: minutes })}
-            </Text>
+            <View className="flex-row items-center gap-2">
+              {current && <Pips done={current.done} estimate={current.estimate} light={!color} />}
+              <Text variant="caption" numberOfLines={1} className={cn('shrink', soft)}>
+                {detail}
+              </Text>
+            </View>
           </Card>
         </Animated.View>
       </GestureDetector>
@@ -136,13 +159,31 @@ export function SubjectDeck({
   )
 }
 
+/** One small dot per estimated session, filled as they are done */
+function Pips({ done, estimate, light }: { done: number; estimate: number; light: boolean }) {
+  const shown = Math.min(estimate, 8)
+  return (
+    <View className="flex-row gap-1">
+      {Array.from({ length: shown }, (_, index) => (
+        <View
+          key={index}
+          className={cn(
+            'size-2 rounded-full',
+            index < done ? (light ? 'bg-white' : 'bg-ink') : light ? 'bg-white/30' : 'bg-ink/25',
+          )}
+        />
+      ))}
+    </View>
+  )
+}
+
 function Card({
-  subject,
+  color,
   className,
   style,
   children,
 }: {
-  subject: Subject | null
+  color: SubjectColor | null
   className?: string
   style?: object
   children?: React.ReactNode
@@ -151,7 +192,7 @@ function Card({
     <View
       className={cn(
         'absolute inset-x-0 top-0 h-24 rounded-xl px-4 py-3',
-        subject ? BG[subject.color] : 'bg-violet',
+        color ? BG[color] : 'bg-violet',
         className,
       )}
       style={style}

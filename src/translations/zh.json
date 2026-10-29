@@ -206,10 +206,7 @@
       "writing": "写作",
       "exam": "备考",
       "music": "练琴"
-    },
-    "deckHint": "下一张 · 滑动切换",
-    "deckAdd": "下一张 · 点按添加主题",
-    "swipeHint": "左右滑动切换主题"
+    }
   },
   "colors": {
     "pink": "粉色",
@@ -262,5 +259,75 @@
     "open": "打开菜单",
     "dawn": "切换到黎明",
     "night": "切换到夜晚"
+  },
+  "tasks": {
+    "title": "待办",
+    "free": "自由专注",
+    "progress": "{{done}}/{{estimate}} 段",
+    "deckHint": "下一张 · 滑动切换",
+    "deckAdd": "下一张 · 点按添加待办",
+    "swipeHint": "左右滑动切换待办",
+    "editHint": "打开待办进行编辑",
+    "focusOn": "专注于 {{title}}",
+    "active": "进行中",
+    "focus": "专注",
+    "emptyTitle": "清单是空的",
+    "emptyBody": "添加要做的事,并估计需要几段专注。",
+    "completed_one": "已完成 {{count}} 项",
+    "completed_other": "已完成 {{count}} 项",
+    "showAll": "显示全部",
+    "add": "添加待办",
+    "edit": "编辑待办",
+    "titleRequired": "请写下要做的事",
+    "saved": "待办已保存",
+    "deleteTitle": "删除这项待办?",
+    "deleteBody": "过去的专注记录仍保留在统计中。",
+    "name": "待办",
+    "placeholder": "复习第三章、写报告…",
+    "estimate": "需要几段?",
+    "sessions_one": "{{count}} 段",
+    "sessions_other": "{{count}} 段",
+    "about": "约 {{time}} 专注",
+    "estimateReached": "已达到预估段数,完成后记得打勾!"
+  },
+  "ambient": {
+    "title": "专注音效",
+    "hint": "专注时播放,点按试听。",
+    "choose": "添加背景音",
+    "off": "静音",
+    "rain": "雨声",
+    "cafe": "咖啡馆",
+    "fire": "篝火",
+    "ocean": "海浪",
+    "white": "白噪音",
+    "brown": "棕噪音"
+  },
+  "sky": {
+    "title": "你的星空",
+    "count": "{{count}}/{{total}} 个星座",
+    "brightDays_one": "{{count}} 个闪亮日(每天 {{goal}} 段达标)",
+    "brightDays_other": "{{count}} 个闪亮日(每天 {{goal}} 段达标)",
+    "next_one": "再 {{count}} 个闪亮日解锁{{name}}",
+    "next_other": "再 {{count}} 个闪亮日解锁{{name}}",
+    "all": "所有星座都是你的了,好美的星空!",
+    "unlockedAt_one": "{{count}} 天后解锁",
+    "unlockedAt_other": "{{count}} 天后解锁",
+    "needs_one": "需要 {{count}} 天",
+    "needs_other": "需要 {{count}} 天",
+    "unlocked": "新星座:{{name}} ✦",
+    "names": {
+      "crux": "南十字座",
+      "cassiopeia": "仙后座",
+      "lyra": "天琴座",
+      "cygnus": "天鹅座",
+      "aquila": "天鹰座",
+      "taurus": "金牛座",
+      "gemini": "双子座",
+      "orion": "猎户座",
+      "leo": "狮子座",
+      "ursaMajor": "大熊座",
+      "scorpius": "天蝎座",
+      "draco": "天龙座"
+    }
   }
 }

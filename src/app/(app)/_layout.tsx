@@ -17,7 +17,9 @@ export default function AppLayout() {
     <View className="flex-1 bg-background">
       <Tabs tabBar={() => null} screenOptions={{ headerShown: false, animation: 'fade' }}>
         <Tabs.Screen name="index" options={{ title: t('tabs.focus') }} />
+        <Tabs.Screen name="tasks" options={{ title: t('tasks.title') }} />
         <Tabs.Screen name="stats" options={{ title: t('tabs.stats') }} />
+        <Tabs.Screen name="sky" options={{ title: t('sky.title') }} />
         <Tabs.Screen name="settings" options={{ title: t('tabs.settings') }} />
       </Tabs>
       <DrawerHost />

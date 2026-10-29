@@ -1,4 +1,5 @@
 import * as Haptics from 'expo-haptics'
+import { router } from 'expo-router'
 import { Pause, Play, RotateCcw, SkipForward } from 'lucide-react-native'
 import { useCallback, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -9,6 +10,8 @@ import { NightHeader } from '@/components/night/drawer'
 import { NightSky } from '@/components/night/night-sky'
 import { Icon, type SheetRef, Text } from '@/components/ui'
 import {
+  AMBIENT_ICON,
+  AmbientSheet,
   type Finished,
   formatMinutes,
   type Mode,
@@ -17,10 +20,12 @@ import {
   sessionsOn,
   StarRow,
   streak,
-  SubjectDeck,
   SubjectSheet,
+  TaskDeck,
   TimerRing,
   totalMinutes,
+  unlockedAt,
+  useAmbient,
   useFocusStore,
   useTimer,
 } from '@/features/focus'
@@ -46,12 +51,18 @@ export default function FocusScreen() {
   const { t } = useTranslation()
   const today = useToday()
   const sheet = useRef<SheetRef>(null)
+  const ambientSheet = useRef<SheetRef>(null)
   const [stamp, setStamp] = useState(0)
+  const [previewing, setPreviewing] = useState(false)
   const settings = useFocusStore((state) => state.settings)
   const sessions = useFocusStore((state) => state.sessions)
   const subjects = useFocusStore((state) => state.subjects)
   const subjectId = useFocusStore((state) => state.subjectId)
+  const tasks = useFocusStore((state) => state.tasks)
+  const activeTaskId = useFocusStore((state) => state.activeTaskId)
   const subject = subjects.find((item) => item.id === subjectId)
+  const openTasks = tasks.filter((task) => !task.completed)
+  const activeTask = openTasks.find((task) => task.id === activeTaskId)
 
   const onFinish = useCallback(
     (finished: Finished[], live: boolean) => {
@@ -64,6 +75,14 @@ export default function FocusScreen() {
       setStamp((value) => value + 1)
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
       playEffect(last.mode === 'focus' ? 'win' : 'timer')
+      const bright = finished.find((item) => item.brightDay)
+      const unlocked = bright ? unlockedAt(useFocusStore.getState().brightDays.length) : null
+      const taskDone = finished.find((item) => item.taskDone)
+      if (unlocked) {
+        playEffect('badge')
+        toast.success(t('sky.unlocked', { name: t(`sky.names.${unlocked.id}`) }), 5000)
+      }
+      if (taskDone) toast.info(t('tasks.estimateReached'))
       if (last.mode === 'focus') {
         toast.success(t(`focus.next.${last.next}`))
         void maybeAskForReview(useFocusStore.getState().sessions.length)
@@ -80,6 +99,7 @@ export default function FocusScreen() {
   const elapsed = timer.planned - left
   const started = timer.status !== 'idle' && elapsed >= STARTED_MS && timer.mode === 'focus'
   const running = timer.status === 'running'
+  useAmbient(settings.ambient, (running && timer.mode === 'focus') || previewing)
 
   const todays = sessionsOn(sessions, today)
   const days = streak(sessions)
@@ -135,9 +155,11 @@ export default function FocusScreen() {
   const caption =
     timer.status === 'paused'
       ? t('focus.paused')
-      : timer.mode === 'focus' && subject
-        ? subject.name
-        : t(`focus.label.${timer.mode}`)
+      : timer.mode === 'focus' && activeTask
+        ? activeTask.title
+        : timer.mode === 'focus' && subject
+          ? subject.name
+          : t(`focus.label.${timer.mode}`)
 
   const untilLong = settings.longEvery - (timer.cycle % settings.longEvery)
 
@@ -191,6 +213,25 @@ export default function FocusScreen() {
           stamp={stamp}
         />
 
+        <View className="-mt-2 items-center">
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('ambient.title')}
+            accessibilityValue={{ text: t(`ambient.${settings.ambient}`) }}
+            onPress={() => ambientSheet.current?.present()}
+            className="h-9 flex-row items-center gap-2 rounded-full bg-card/70 px-4 active:opacity-80"
+          >
+            <Icon
+              as={AMBIENT_ICON[settings.ambient]}
+              size={16}
+              color={settings.ambient === 'off' ? 'muted-foreground' : 'star'}
+            />
+            <Text variant="label" tone={settings.ambient === 'off' ? 'muted' : 'default'}>
+              {settings.ambient === 'off' ? t('ambient.choose') : t(`ambient.${settings.ambient}`)}
+            </Text>
+          </Pressable>
+        </View>
+
         <View className="flex-row items-center justify-center gap-6">
           <RoundButton
             icon={RotateCcw}
@@ -242,12 +283,17 @@ export default function FocusScreen() {
         </View>
 
         {timer.mode === 'focus' && (
-          <SubjectDeck
+          <TaskDeck
+            tasks={openTasks}
             subjects={subjects}
+            activeTaskId={activeTask?.id ?? null}
             subjectId={subjectId}
             minutes={settings.focus}
-            onChange={(id) => useFocusStore.getState().setSubject(id)}
-            onPress={() => sheet.current?.present()}
+            onChange={(id) => useFocusStore.getState().setActiveTask(id)}
+            onPressTask={(id) => router.push({ pathname: '/task', params: { id } })}
+            onPressFree={() =>
+              openTasks.length === 0 ? router.push('/task') : sheet.current?.present()
+            }
           />
         )}
 
@@ -260,6 +306,7 @@ export default function FocusScreen() {
         </Text>
       </ScrollView>
       <SubjectSheet ref={sheet} />
+      <AmbientSheet ref={ambientSheet} onOpenChange={setPreviewing} />
     </View>
   )
 }

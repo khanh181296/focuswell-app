@@ -85,6 +85,7 @@ function RootLayout() {
         <Stack.Screen name="(app)" />
         <Stack.Screen name="subjects" />
         <Stack.Screen name="subject" />
+        <Stack.Screen name="task" />
         <Stack.Screen name="about" />
         <Stack.Screen name="licenses" />
         <Stack.Screen name="feedback" />
