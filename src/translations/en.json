@@ -18,7 +18,8 @@
     "servings_other": "{{count}} servings"
   },
   "tabs": {
-    "home": "Home",
+    "focus": "Focus",
+    "stats": "Stats",
     "settings": "Settings"
   },
   "settings": {
@@ -33,7 +34,7 @@
       "dark": "Dark"
     },
     "reminders": "Daily reminder",
-    "remindersHint": "A gentle nudge every day",
+    "remindersHint": "One nudge a day, skipped once you have focused",
     "remindersDenied": "Notifications are off. Turn them on in your phone settings.",
     "privacy": "Ad privacy choices",
     "premium": "{{app}} Plus",
@@ -50,8 +51,8 @@
     "about": "About"
   },
   "reminders": {
-    "title": "{{app}} ✨",
-    "body": "Your daily moment is ready. Tap to open."
+    "title": "Time to focus ⏱️",
+    "body": "One short session keeps your streak alive. Tap to start."
   },
   "validation": {
     "required": "This field is required"
@@ -89,82 +90,10 @@
     "comingSoon": "Plus opens once the app is on the store. Thanks for your patience!",
     "active": "You're a Plus member 💛"
   },
-  "body": {
-    "title": "My calories",
-    "hint": "Tell us a little about you and we suggest how much to eat each day. Tasty food, healthy you.",
-    "sex": "Sex",
-    "female": "Female",
-    "male": "Male",
-    "age": "Age",
-    "weightKg": "Weight (kg)",
-    "weightLb": "Weight (lb)",
-    "heightCm": "Height (cm)",
-    "heightFt": "Height (ft)",
-    "heightIn": "(in)",
-    "activity": "How active are you?",
-    "activities": {
-      "sedentary": "Mostly sitting",
-      "light": "Light exercise 1–3 days/week",
-      "moderate": "Exercise 3–5 days/week",
-      "active": "Hard exercise 6–7 days/week",
-      "veryActive": "Physical job or training twice a day"
-    },
-    "goal": "Your goal",
-    "goals": {
-      "lose": "Lose weight",
-      "maintain": "Stay as I am",
-      "gain": "Gain weight"
-    },
-    "calculate": "Calculate",
-    "invalid": "Age 3–100, height 80–230 cm, weight 10–250 kg",
-    "dailyLabel": "Suggested for you",
-    "kcalPerDay": "kcal per day",
-    "snack": "Snack",
-    "protein": "Protein",
-    "carbs": "Carbs",
-    "fat": "Fat",
-    "bmi": {
-      "under": "Underweight",
-      "normal": "Healthy",
-      "over": "Overweight",
-      "obese": "Obese"
-    },
-    "water": "Water",
-    "perDay": "per day",
-    "tipsTitle": "Little habits that help",
-    "tips": {
-      "plate": "Fill half the plate with vegetables, a quarter with protein, a quarter with rice or noodles.",
-      "veg": "Aim for colorful vegetables and fruit every day.",
-      "slow": "Eat slowly; it takes about 20 minutes to feel full.",
-      "lose": "Lose about 0.5 kg a week; going faster is hard to keep up.",
-      "gain": "Add an extra snack with protein, like milk, eggs or nuts."
-    },
-    "edit": "Update my info",
-    "disclaimer": "An estimate for healthy adults, not medical advice, and the app is not a medical device. If you are pregnant, have a health condition or an eating disorder, or are under 18, ask a doctor or dietitian.",
-    "fit": {
-      "light": "Light for your {{meal}} (≈{{budget, number}} kcal)",
-      "fits": "Just right for your {{meal}} (≈{{budget, number}} kcal)",
-      "hearty": "Hearty for your {{meal}} (≈{{budget, number}} kcal)"
-    },
-    "shortcutTitle": "How much should I eat?",
-    "shortcutSubtitle": "Get your daily calories in 30 seconds",
-    "shortcutTarget": "Your goal: {{count, number}} kcal a day",
-    "fitShort": {
-      "light": "A bit light",
-      "fits": "Just right",
-      "hearty": "Hearty"
-    },
-    "underweightLose": "Your BMI is already below the healthy range, so we don’t suggest losing weight. Please talk to a doctor or dietitian.",
-    "estimateNote": "Estimated from the ingredients; actual values vary.",
-    "underThree": "For children under 3, please ask a paediatrician: their needs depend on age in months and feeding.",
-    "growNote": "Under 18 you are still growing, so we show the energy you need to grow well. To change your weight, talk with your parents and a doctor.",
-    "growing": "Growing",
-    "growingHint": "Energy to grow well"
-  },
   "welcome": {
     "languageTitle": "Welcome to {{app}}",
-    "languageHint": "Small tools that make every day easier. Pick your language.",
-    "remindersHint": "A gentle daily reminder",
+    "languageHint": "A bold little focus timer. Pick your language.",
+    "remindersHint": "One nudge a day, only if you have not focused yet",
     "next": "Next",
     "start": "Let’s go!"
   },
@@ -189,17 +118,150 @@
     "noEmail": "The feedback box is not set up yet.",
     "noMailApp": "No email app found. Write to us at {{email}}"
   },
-  "home": {
-    "title": "Hello! 👋",
-    "hint": "This is where {{app}} lives. Every Wellbits app starts here."
-  },
-  "meals": {
-    "breakfast": "Breakfast",
-    "lunch": "Lunch",
-    "dinner": "Dinner"
-  },
   "about": {
     "version": "Version {{version}}",
     "madeBy": "Made with 💛 by Wellbits Studio"
+  },
+  "units": {
+    "h": "h",
+    "m": "m"
+  },
+  "focus": {
+    "mode": {
+      "focus": "Focus",
+      "short": "Short break",
+      "long": "Long break"
+    },
+    "label": {
+      "focus": "Focus time",
+      "short": "Short break",
+      "long": "Long break"
+    },
+    "timeLeft": "{{time}} left",
+    "start": "Start",
+    "pause": "Pause",
+    "resume": "Resume",
+    "reset": "Reset",
+    "skip": "Skip",
+    "today": "Today",
+    "untilLong_one": "{{count}} more session until a long break",
+    "untilLong_other": "{{count}} more sessions until a long break",
+    "longNext": "A {{minutes}}-minute long break comes after this one",
+    "doneAway_one": "You finished {{count}} session while away. Nice!",
+    "doneAway_other": "You finished {{count}} sessions while away. Nice!",
+    "next": {
+      "short": "Session done! Time for a short break",
+      "long": "Session done! You earned a long break",
+      "focus": "Session done!"
+    },
+    "backToFocus": "Break over. Ready for the next round?",
+    "notifyOff": "Notifications are off, so the timer cannot ring while the app is closed.",
+    "dropTitle": "Drop this session?",
+    "dropBody": "Time already spent on it will not be saved.",
+    "drop": "Drop it",
+    "header": "{{period}} · {{time}}",
+    "period": {
+      "morning": "This morning",
+      "afternoon": "This afternoon",
+      "evening": "Tonight",
+      "night": "Late night"
+    },
+    "paused": "Paused",
+    "starHint": "Each session lights a star · {{done}}/{{goal}}",
+    "goalReached_one": "Goal reached! {{count}} star in the sky",
+    "goalReached_other": "Goal reached! {{count}} stars in the sky",
+    "breakHint": "Look away from the screen and stretch a little"
+  },
+  "notify": {
+    "focusTitle": "Focus session done 🎉",
+    "focusBody": "Take a {{minutes}}-minute break. You earned it.",
+    "shortTitle": "Break over ⏱️",
+    "shortBody": "Back to a {{minutes}}-minute focus session?",
+    "longTitle": "Long break over ⏱️",
+    "longBody": "Fresh round: {{minutes}} minutes of focus?"
+  },
+  "subjects": {
+    "pick": "What are you focusing on?",
+    "none": "No subject",
+    "choose": "Choose a subject",
+    "change": "Change",
+    "add": "Add subject",
+    "manage": "Manage",
+    "title": "Subjects",
+    "edit": "Edit subject",
+    "emptyTitle": "No subjects yet",
+    "emptyBody": "Label sessions to see where your time goes.",
+    "name": "Name",
+    "placeholder": "Maths, Work, Piano…",
+    "nameRequired": "Give it a name",
+    "saved": "Subject saved",
+    "deleteTitle": "Delete “{{name}}”?",
+    "deleteBody": "Past sessions stay in your stats, just without this label.",
+    "color": "Colour",
+    "suggest": {
+      "study": "Study",
+      "work": "Work",
+      "reading": "Reading",
+      "coding": "Coding",
+      "language": "Languages",
+      "writing": "Writing",
+      "exam": "Exam prep",
+      "music": "Music practice"
+    },
+    "deckHint": "Up next · swipe to switch",
+    "deckAdd": "Up next · tap to add subjects",
+    "swipeHint": "Swipe left or right to switch subject"
+  },
+  "colors": {
+    "pink": "Pink",
+    "yellow": "Yellow",
+    "blue": "Blue",
+    "mint": "Mint",
+    "lilac": "Lilac",
+    "orange": "Orange"
+  },
+  "stats": {
+    "emptyTitle": "No sessions yet",
+    "emptyBody": "Finish your first focus session and your progress shows up here.",
+    "emptyAction": "Start focusing",
+    "today": "Today",
+    "total": {
+      "week": "Last 7 days",
+      "month": "Last 30 days"
+    },
+    "streak": "Streak",
+    "best": "Best streak",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "week": "Week",
+    "month": "Month",
+    "chartLabel": "Focus time per day, {{time}} in total",
+    "bySubject": "By subject",
+    "recent": "Recent sessions",
+    "deleteTitle": "Delete this session?",
+    "deleteBody": "Its {{minutes}} minutes will be removed from your stats."
+  },
+  "timerSettings": {
+    "title": "Timer",
+    "focus": "Focus",
+    "short": "Short break",
+    "long": "Long break",
+    "longEvery": "Sessions before a long break",
+    "dailyGoal": "Daily goal (sessions)",
+    "autoBreak": "Start breaks on their own",
+    "autoBreakHint": "The break begins as soon as a session ends",
+    "autoFocus": "Start focus on its own",
+    "autoFocusHint": "The next session begins when a break ends",
+    "keepAwake": "Keep the screen on",
+    "keepAwakeHint": "While the timer runs on screen",
+    "remindAt": "Reminder time",
+    "less": "Less",
+    "more": "More"
+  },
+  "drawer": {
+    "tagline": "Focus under the stars",
+    "open": "Open menu",
+    "dawn": "Switch to dawn",
+    "night": "Switch to night"
   }
 }

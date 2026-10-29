@@ -1,13 +1,14 @@
 {
-  "name": "Wellbits App",
-  "slug": "wellbits-app",
-  "scheme": "wellbits-app",
-  "package": "com.khanhduc.wellbitsapp",
-  "color": "#FF7E55",
-  "emoji": "✨",
-  "reminderTimes": ["09:00", "20:00"],
+  "name": "Focuswell",
+  "slug": "focuswell",
+  "scheme": "focuswell",
+  "package": "com.khanhduc.focuswell",
+  "color": "#1E2550",
+  "emoji": "🌙",
+  "reminderTimes": ["19:00"],
   "tabEmoji": {
-    "index": "🏠",
+    "index": "⏱️",
+    "stats": "📊",
     "settings": "⚙️"
   }
 }

@@ -18,7 +18,8 @@
     "servings_other": "{{count}} người ăn"
   },
   "tabs": {
-    "home": "Trang chủ",
+    "focus": "Tập trung",
+    "stats": "Thống kê",
     "settings": "Cài đặt"
   },
   "settings": {
@@ -33,7 +34,7 @@
       "dark": "Tối"
     },
     "reminders": "Nhắc mỗi ngày",
-    "remindersHint": "Nhắc nhẹ mỗi ngày",
+    "remindersHint": "Nhắc 1 lần mỗi ngày, bỏ qua nếu bạn đã tập trung",
     "remindersDenied": "Thông báo đang tắt. Hãy bật lại trong cài đặt điện thoại.",
     "privacy": "Quyền riêng tư quảng cáo",
     "premium": "{{app}} Plus",
@@ -50,8 +51,8 @@
     "about": "Giới thiệu"
   },
   "reminders": {
-    "title": "{{app}} ✨",
-    "body": "Đến giờ rồi nè. Chạm để mở app."
+    "title": "Đến giờ tập trung ⏱️",
+    "body": "Một phiên ngắn thôi là giữ được chuỗi ngày. Chạm để bắt đầu."
   },
   "validation": {
     "required": "Không được để trống"
@@ -89,82 +90,10 @@
     "comingSoon": "Gói Plus sẽ mở khi app lên store. Cảm ơn bạn đã chờ!",
     "active": "Bạn đang dùng Plus 💛"
   },
-  "body": {
-    "title": "Calo của tôi",
-    "hint": "Cho mình biết đôi chút về bạn, mình gợi ý nên ăn bao nhiêu mỗi ngày. Ăn để ngon, sống để khoẻ.",
-    "sex": "Giới tính",
-    "female": "Nữ",
-    "male": "Nam",
-    "age": "Tuổi",
-    "weightKg": "Cân nặng (kg)",
-    "weightLb": "Cân nặng (lb)",
-    "heightCm": "Chiều cao (cm)",
-    "heightFt": "Chiều cao (ft)",
-    "heightIn": "(in)",
-    "activity": "Bạn vận động thế nào?",
-    "activities": {
-      "sedentary": "Chủ yếu ngồi một chỗ",
-      "light": "Tập nhẹ 1–3 ngày/tuần",
-      "moderate": "Tập 3–5 ngày/tuần",
-      "active": "Tập nặng 6–7 ngày/tuần",
-      "veryActive": "Lao động chân tay hoặc tập 2 lần/ngày"
-    },
-    "goal": "Mục tiêu của bạn",
-    "goals": {
-      "lose": "Giảm cân",
-      "maintain": "Giữ cân",
-      "gain": "Tăng cân"
-    },
-    "calculate": "Tính ngay",
-    "invalid": "Tuổi 3–100, cao 80–230 cm, nặng 10–250 kg",
-    "dailyLabel": "Gợi ý cho bạn",
-    "kcalPerDay": "kcal mỗi ngày",
-    "snack": "Bữa phụ",
-    "protein": "Đạm",
-    "carbs": "Tinh bột",
-    "fat": "Chất béo",
-    "bmi": {
-      "under": "Thiếu cân",
-      "normal": "Bình thường",
-      "over": "Thừa cân",
-      "obese": "Béo phì"
-    },
-    "water": "Nước",
-    "perDay": "mỗi ngày",
-    "tipsTitle": "Thói quen nhỏ mà có võ",
-    "tips": {
-      "plate": "Nửa đĩa rau, một phần tư đạm, một phần tư cơm hoặc bún mì.",
-      "veg": "Mỗi ngày ăn rau củ quả nhiều màu.",
-      "slow": "Ăn chậm thôi, khoảng 20 phút cơ thể mới thấy no.",
-      "lose": "Giảm khoảng 0,5 kg mỗi tuần, nhanh hơn sẽ khó giữ.",
-      "gain": "Thêm một bữa phụ giàu đạm như sữa, trứng hay các loại hạt."
-    },
-    "edit": "Cập nhật thông tin",
-    "disclaimer": "Con số ước tính cho người trưởng thành khoẻ mạnh, không phải lời khuyên y tế và app không phải thiết bị y tế. Nếu đang mang thai, có bệnh lý, rối loạn ăn uống hoặc dưới 18 tuổi, hãy hỏi bác sĩ hoặc chuyên gia dinh dưỡng.",
-    "fit": {
-      "light": "Nhẹ so với {{meal}} của bạn (≈{{budget, number}} kcal)",
-      "fits": "Vừa đẹp cho {{meal}} của bạn (≈{{budget, number}} kcal)",
-      "hearty": "Hơi nhiều cho {{meal}} của bạn (≈{{budget, number}} kcal)"
-    },
-    "shortcutTitle": "Mình nên ăn bao nhiêu?",
-    "shortcutSubtitle": "Tính calo mỗi ngày trong 30 giây",
-    "shortcutTarget": "Mục tiêu: {{count, number}} kcal mỗi ngày",
-    "fitShort": {
-      "light": "Hơi nhẹ",
-      "fits": "Vừa đẹp",
-      "hearty": "Hơi nhiều"
-    },
-    "underweightLose": "BMI của bạn đang dưới mức khoẻ mạnh nên app không gợi ý giảm cân. Hãy hỏi bác sĩ hoặc chuyên gia dinh dưỡng nhé.",
-    "estimateNote": "Ước tính theo nguyên liệu, thực tế có thể khác.",
-    "underThree": "Trẻ dưới 3 tuổi hãy hỏi bác sĩ nhi nhé: nhu cầu phụ thuộc tháng tuổi và chế độ bú.",
-    "growNote": "Dưới 18 tuổi cơ thể vẫn đang lớn, nên app gợi ý năng lượng cần để lớn khoẻ. Muốn thay đổi cân nặng, hãy hỏi bố mẹ và bác sĩ.",
-    "growing": "Đang lớn",
-    "growingHint": "Năng lượng để lớn khoẻ"
-  },
   "welcome": {
     "languageTitle": "Chào mừng tới {{app}}",
-    "languageHint": "Công cụ nhỏ cho mỗi ngày nhẹ nhàng hơn. Chọn ngôn ngữ của bạn.",
-    "remindersHint": "Nhắc nhẹ mỗi ngày",
+    "languageHint": "Đồng hồ tập trung nhỏ mà có võ. Chọn ngôn ngữ của bạn.",
+    "remindersHint": "Nhắc 1 lần mỗi ngày, chỉ khi bạn chưa tập trung",
     "next": "Tiếp tục",
     "start": "Bắt đầu thôi!"
   },
@@ -189,17 +118,150 @@
     "noEmail": "Hòm thư góp ý chưa được thiết lập.",
     "noMailApp": "Không tìm thấy ứng dụng email. Gửi cho tụi mình qua {{email}}"
   },
-  "home": {
-    "title": "Xin chào! 👋",
-    "hint": "Đây là nhà của {{app}}. Mọi app Wellbits đều bắt đầu từ đây."
-  },
-  "meals": {
-    "breakfast": "Bữa sáng",
-    "lunch": "Bữa trưa",
-    "dinner": "Bữa tối"
-  },
   "about": {
     "version": "Phiên bản {{version}}",
     "madeBy": "Được làm với 💛 bởi Wellbits Studio"
+  },
+  "units": {
+    "h": "g",
+    "m": "p"
+  },
+  "focus": {
+    "mode": {
+      "focus": "Tập trung",
+      "short": "Nghỉ ngắn",
+      "long": "Nghỉ dài"
+    },
+    "label": {
+      "focus": "Giờ tập trung",
+      "short": "Nghỉ ngắn",
+      "long": "Nghỉ dài"
+    },
+    "timeLeft": "Còn {{time}}",
+    "start": "Bắt đầu",
+    "pause": "Tạm dừng",
+    "resume": "Tiếp tục",
+    "reset": "Làm lại",
+    "skip": "Bỏ qua",
+    "today": "Hôm nay",
+    "untilLong_one": "Còn {{count}} phiên nữa là tới nghỉ dài",
+    "untilLong_other": "Còn {{count}} phiên nữa là tới nghỉ dài",
+    "longNext": "Xong phiên này được nghỉ dài {{minutes}} phút",
+    "doneAway_one": "Bạn đã xong {{count}} phiên lúc vắng mặt. Giỏi lắm!",
+    "doneAway_other": "Bạn đã xong {{count}} phiên lúc vắng mặt. Giỏi lắm!",
+    "next": {
+      "short": "Xong phiên! Nghỉ ngắn một chút nào",
+      "long": "Xong phiên! Bạn được nghỉ dài",
+      "focus": "Xong phiên!"
+    },
+    "backToFocus": "Hết giờ nghỉ. Sẵn sàng vào hiệp tiếp chưa?",
+    "notifyOff": "Thông báo đang tắt nên khi đóng app, đồng hồ sẽ không reo được.",
+    "dropTitle": "Bỏ phiên này?",
+    "dropBody": "Thời gian đã chạy sẽ không được lưu lại.",
+    "drop": "Bỏ phiên",
+    "header": "{{period}} · {{time}}",
+    "period": {
+      "morning": "Sáng nay",
+      "afternoon": "Chiều nay",
+      "evening": "Tối nay",
+      "night": "Đêm nay"
+    },
+    "paused": "Đang tạm dừng",
+    "starHint": "Mỗi phiên thắp sáng 1 ngôi sao · {{done}}/{{goal}}",
+    "goalReached_one": "Đạt mục tiêu! {{count}} ngôi sao đã sáng",
+    "goalReached_other": "Đạt mục tiêu! {{count}} ngôi sao đã sáng",
+    "breakHint": "Rời mắt khỏi màn hình và vươn vai một chút nhé"
+  },
+  "notify": {
+    "focusTitle": "Xong phiên tập trung 🎉",
+    "focusBody": "Nghỉ {{minutes}} phút đi, bạn xứng đáng mà.",
+    "shortTitle": "Hết giờ nghỉ ⏱️",
+    "shortBody": "Quay lại tập trung {{minutes}} phút nhé?",
+    "longTitle": "Hết giờ nghỉ dài ⏱️",
+    "longBody": "Hiệp mới: tập trung {{minutes}} phút nào?"
+  },
+  "subjects": {
+    "pick": "Bạn đang tập trung vào gì?",
+    "none": "Không chủ đề",
+    "choose": "Chọn chủ đề",
+    "change": "Đổi",
+    "add": "Thêm chủ đề",
+    "manage": "Quản lý",
+    "title": "Chủ đề",
+    "edit": "Sửa chủ đề",
+    "emptyTitle": "Chưa có chủ đề nào",
+    "emptyBody": "Gắn chủ đề cho từng phiên để biết thời gian của bạn đi đâu.",
+    "name": "Tên",
+    "placeholder": "Toán, Công việc, Piano…",
+    "nameRequired": "Đặt tên cho chủ đề nhé",
+    "saved": "Đã lưu chủ đề",
+    "deleteTitle": "Xoá “{{name}}”?",
+    "deleteBody": "Các phiên cũ vẫn nằm trong thống kê, chỉ mất nhãn này.",
+    "color": "Màu",
+    "suggest": {
+      "study": "Học bài",
+      "work": "Công việc",
+      "reading": "Đọc sách",
+      "coding": "Lập trình",
+      "language": "Ngoại ngữ",
+      "writing": "Viết",
+      "exam": "Ôn thi",
+      "music": "Tập nhạc cụ"
+    },
+    "deckHint": "Thẻ tiếp theo · vuốt để đổi",
+    "deckAdd": "Thẻ tiếp theo · chạm để thêm chủ đề",
+    "swipeHint": "Vuốt trái hoặc phải để đổi chủ đề"
+  },
+  "colors": {
+    "pink": "Hồng",
+    "yellow": "Vàng",
+    "blue": "Xanh dương",
+    "mint": "Xanh bạc hà",
+    "lilac": "Tím nhạt",
+    "orange": "Cam"
+  },
+  "stats": {
+    "emptyTitle": "Chưa có phiên nào",
+    "emptyBody": "Xong phiên tập trung đầu tiên là tiến độ của bạn hiện ở đây.",
+    "emptyAction": "Bắt đầu tập trung",
+    "today": "Hôm nay",
+    "total": {
+      "week": "7 ngày qua",
+      "month": "30 ngày qua"
+    },
+    "streak": "Chuỗi ngày",
+    "best": "Kỷ lục",
+    "days_one": "{{count}} ngày",
+    "days_other": "{{count}} ngày",
+    "week": "Tuần",
+    "month": "Tháng",
+    "chartLabel": "Thời gian tập trung mỗi ngày, tổng {{time}}",
+    "bySubject": "Theo chủ đề",
+    "recent": "Phiên gần đây",
+    "deleteTitle": "Xoá phiên này?",
+    "deleteBody": "{{minutes}} phút của phiên này sẽ bị trừ khỏi thống kê."
+  },
+  "timerSettings": {
+    "title": "Đồng hồ",
+    "focus": "Tập trung",
+    "short": "Nghỉ ngắn",
+    "long": "Nghỉ dài",
+    "longEvery": "Số phiên trước khi nghỉ dài",
+    "dailyGoal": "Mục tiêu mỗi ngày (phiên)",
+    "autoBreak": "Tự bắt đầu giờ nghỉ",
+    "autoBreakHint": "Hết phiên là giờ nghỉ chạy luôn",
+    "autoFocus": "Tự bắt đầu phiên tập trung",
+    "autoFocusHint": "Hết giờ nghỉ là phiên mới chạy luôn",
+    "keepAwake": "Giữ màn hình luôn sáng",
+    "keepAwakeHint": "Khi đồng hồ đang chạy trên màn hình",
+    "remindAt": "Giờ nhắc",
+    "less": "Bớt",
+    "more": "Thêm"
+  },
+  "drawer": {
+    "tagline": "Tập trung dưới bầu trời sao",
+    "open": "Mở menu",
+    "dawn": "Chuyển sang bình minh",
+    "night": "Chuyển sang ban đêm"
   }
 }

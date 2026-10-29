@@ -17,7 +17,8 @@
     "servings_other": "{{count}} 人份"
   },
   "tabs": {
-    "home": "首页",
+    "focus": "专注",
+    "stats": "统计",
     "settings": "设置"
   },
   "settings": {
@@ -32,7 +33,7 @@
       "dark": "深色"
     },
     "reminders": "每日提醒",
-    "remindersHint": "每天轻轻提醒",
+    "remindersHint": "每天提醒一次,已专注过就跳过",
     "remindersDenied": "通知已关闭，请在手机设置中开启。",
     "privacy": "广告隐私选项",
     "premium": "{{app}} Plus",
@@ -49,8 +50,8 @@
     "about": "关于"
   },
   "reminders": {
-    "title": "{{app}} ✨",
-    "body": "你的每日时刻到了，点击打开。"
+    "title": "该专注啦 ⏱️",
+    "body": "一小段专注就能保住连续天数。点一下开始。"
   },
   "validation": {
     "required": "此项为必填"
@@ -88,82 +89,10 @@
     "comingSoon": "应用上架后即可开通 Plus，感谢耐心等待！",
     "active": "你已是 Plus 会员 💛"
   },
-  "body": {
-    "title": "我的卡路里",
-    "hint": "告诉我们一点关于你的信息，我们会建议你每天吃多少。吃得香，活得健康。",
-    "sex": "性别",
-    "female": "女",
-    "male": "男",
-    "age": "年龄",
-    "weightKg": "体重 (kg)",
-    "weightLb": "体重 (lb)",
-    "heightCm": "身高 (cm)",
-    "heightFt": "身高 (ft)",
-    "heightIn": "(in)",
-    "activity": "你的活动量如何？",
-    "activities": {
-      "sedentary": "大部分时间坐着",
-      "light": "轻度运动 每周1–3天",
-      "moderate": "运动 每周3–5天",
-      "active": "高强度运动 每周6–7天",
-      "veryActive": "体力劳动或每天训练两次"
-    },
-    "goal": "你的目标",
-    "goals": {
-      "lose": "减重",
-      "maintain": "保持现状",
-      "gain": "增重"
-    },
-    "calculate": "计算",
-    "invalid": "年龄3–100，身高80–230厘米，体重10–250公斤",
-    "dailyLabel": "为你推荐",
-    "kcalPerDay": "千卡 / 天",
-    "snack": "加餐",
-    "protein": "蛋白质",
-    "carbs": "碳水",
-    "fat": "脂肪",
-    "bmi": {
-      "under": "偏瘦",
-      "normal": "正常",
-      "over": "超重",
-      "obese": "肥胖"
-    },
-    "water": "饮水",
-    "perDay": "每天",
-    "tipsTitle": "有帮助的小习惯",
-    "tips": {
-      "plate": "半盘蔬菜，四分之一蛋白质，四分之一米饭或面条。",
-      "veg": "每天吃多种颜色的蔬菜水果。",
-      "slow": "慢慢吃，大约20分钟才会感到饱。",
-      "lose": "每周减约0.5公斤，太快难以坚持。",
-      "gain": "加一份富含蛋白质的加餐，比如牛奶、鸡蛋或坚果。"
-    },
-    "edit": "更新我的信息",
-    "disclaimer": "这是针对健康成年人的估算，不构成医疗建议。如果你怀孕、患病或未满18岁，请咨询医生或营养师。",
-    "fit": {
-      "light": "作为{{meal}}偏清淡 (≈{{budget, number}} kcal)",
-      "fits": "作为{{meal}}刚刚好 (≈{{budget, number}} kcal)",
-      "hearty": "作为{{meal}}分量偏多 (≈{{budget, number}} kcal)"
-    },
-    "shortcutTitle": "我该吃多少？",
-    "shortcutSubtitle": "30秒算出每日卡路里",
-    "shortcutTarget": "目标：每天 {{count, number}} kcal",
-    "fitShort": {
-      "light": "偏清淡",
-      "fits": "刚刚好",
-      "hearty": "分量偏多"
-    },
-    "underweightLose": "你的BMI已低于健康范围，因此不建议减重。请咨询医生或营养师。",
-    "estimateNote": "根据食材估算，实际可能不同。",
-    "underThree": "3岁以下的孩子请咨询儿科医生：需求取决于月龄和喂养方式。",
-    "growNote": "18岁以下仍在生长发育，因此显示健康成长所需的能量。想改变体重，请和父母及医生商量。",
-    "growing": "成长中",
-    "growingHint": "健康成长所需能量"
-  },
   "welcome": {
     "languageTitle": "欢迎来到 {{app}}",
-    "languageHint": "让每天更轻松的小工具。请选择语言。",
-    "remindersHint": "每天一次温柔提醒",
+    "languageHint": "小而有力的专注计时器。请选择语言。",
+    "remindersHint": "每天提醒一次,只在你还没专注时",
     "next": "下一步",
     "start": "开始吧！"
   },
@@ -188,17 +117,150 @@
     "noEmail": "意见箱尚未设置。",
     "noMailApp": "找不到邮件应用，请发送到 {{email}}"
   },
-  "home": {
-    "title": "你好！👋",
-    "hint": "这里是 {{app}} 的家。每个 Wellbits 应用都从这里开始。"
-  },
-  "meals": {
-    "breakfast": "早餐",
-    "lunch": "午餐",
-    "dinner": "晚餐"
-  },
   "about": {
     "version": "版本 {{version}}",
     "madeBy": "Wellbits Studio 用 💛 打造"
+  },
+  "units": {
+    "h": "小时",
+    "m": "分"
+  },
+  "focus": {
+    "mode": {
+      "focus": "专注",
+      "short": "短休息",
+      "long": "长休息"
+    },
+    "label": {
+      "focus": "专注时间",
+      "short": "短休息",
+      "long": "长休息"
+    },
+    "timeLeft": "剩余 {{time}}",
+    "start": "开始",
+    "pause": "暂停",
+    "resume": "继续",
+    "reset": "重置",
+    "skip": "跳过",
+    "today": "今天",
+    "untilLong_one": "再完成 {{count}} 段就到长休息",
+    "untilLong_other": "再完成 {{count}} 段就到长休息",
+    "longNext": "这段结束后有 {{minutes}} 分钟长休息",
+    "doneAway_one": "你离开期间完成了 {{count}} 段专注,真棒!",
+    "doneAway_other": "你离开期间完成了 {{count}} 段专注,真棒!",
+    "next": {
+      "short": "完成一段!短暂休息一下",
+      "long": "完成一段!享受长休息吧",
+      "focus": "完成一段!"
+    },
+    "backToFocus": "休息结束,准备好下一轮了吗?",
+    "notifyOff": "通知已关闭,关掉应用后计时器无法响铃。",
+    "dropTitle": "放弃这一段?",
+    "dropBody": "已经过去的时间不会被保存。",
+    "drop": "放弃",
+    "header": "{{period}} · {{time}}",
+    "period": {
+      "morning": "今天上午",
+      "afternoon": "今天下午",
+      "evening": "今晚",
+      "night": "深夜"
+    },
+    "paused": "已暂停",
+    "starHint": "每完成一段就点亮一颗星 · {{done}}/{{goal}}",
+    "goalReached_one": "目标达成!{{count}} 颗星已点亮",
+    "goalReached_other": "目标达成!{{count}} 颗星已点亮",
+    "breakHint": "把视线移开屏幕,稍微伸展一下"
+  },
+  "notify": {
+    "focusTitle": "专注完成 🎉",
+    "focusBody": "休息 {{minutes}} 分钟吧,这是你应得的。",
+    "shortTitle": "休息结束 ⏱️",
+    "shortBody": "再专注 {{minutes}} 分钟?",
+    "longTitle": "长休息结束 ⏱️",
+    "longBody": "新一轮:专注 {{minutes}} 分钟?"
+  },
+  "subjects": {
+    "pick": "你在专注什么?",
+    "none": "无主题",
+    "choose": "选择主题",
+    "change": "更换",
+    "add": "添加主题",
+    "manage": "管理",
+    "title": "主题",
+    "edit": "编辑主题",
+    "emptyTitle": "还没有主题",
+    "emptyBody": "给每段专注加上主题,看看时间花在哪里。",
+    "name": "名称",
+    "placeholder": "数学、工作、钢琴…",
+    "nameRequired": "请输入名称",
+    "saved": "主题已保存",
+    "deleteTitle": "删除“{{name}}”?",
+    "deleteBody": "过去的记录仍保留在统计中,只是去掉这个标签。",
+    "color": "颜色",
+    "suggest": {
+      "study": "学习",
+      "work": "工作",
+      "reading": "阅读",
+      "coding": "编程",
+      "language": "外语",
+      "writing": "写作",
+      "exam": "备考",
+      "music": "练琴"
+    },
+    "deckHint": "下一张 · 滑动切换",
+    "deckAdd": "下一张 · 点按添加主题",
+    "swipeHint": "左右滑动切换主题"
+  },
+  "colors": {
+    "pink": "粉色",
+    "yellow": "黄色",
+    "blue": "蓝色",
+    "mint": "薄荷绿",
+    "lilac": "淡紫",
+    "orange": "橙色"
+  },
+  "stats": {
+    "emptyTitle": "还没有记录",
+    "emptyBody": "完成第一段专注后,你的进度会显示在这里。",
+    "emptyAction": "开始专注",
+    "today": "今天",
+    "total": {
+      "week": "近 7 天",
+      "month": "近 30 天"
+    },
+    "streak": "连续天数",
+    "best": "最佳纪录",
+    "days_one": "{{count}} 天",
+    "days_other": "{{count}} 天",
+    "week": "周",
+    "month": "月",
+    "chartLabel": "每日专注时间,共 {{time}}",
+    "bySubject": "按主题",
+    "recent": "最近记录",
+    "deleteTitle": "删除这段记录?",
+    "deleteBody": "这 {{minutes}} 分钟会从统计中扣除。"
+  },
+  "timerSettings": {
+    "title": "计时器",
+    "focus": "专注",
+    "short": "短休息",
+    "long": "长休息",
+    "longEvery": "长休息前的专注段数",
+    "dailyGoal": "每日目标(段)",
+    "autoBreak": "自动开始休息",
+    "autoBreakHint": "专注一结束就开始休息",
+    "autoFocus": "自动开始专注",
+    "autoFocusHint": "休息结束后自动开始下一段",
+    "keepAwake": "保持屏幕常亮",
+    "keepAwakeHint": "计时器在屏幕上运行时",
+    "remindAt": "提醒时间",
+    "less": "减少",
+    "more": "增加"
+  },
+  "drawer": {
+    "tagline": "在星空下专注",
+    "open": "打开菜单",
+    "dawn": "切换到黎明",
+    "night": "切换到夜晚"
   }
 }

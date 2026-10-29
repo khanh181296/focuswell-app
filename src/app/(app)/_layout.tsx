@@ -1,26 +1,26 @@
 import { Redirect, Tabs } from 'expo-router'
 import { useTranslation } from 'react-i18next'
+import { View } from 'react-native'
 
-import { BRAND } from '@/brand'
-import { FunTabBar } from '@/components/navigation/fun-tab-bar'
-import { useAppStore } from '@/features/app'
+import { DrawerHost } from '@/components/night/drawer'
+import { useAppStore, useNotificationSync } from '@/features/app'
 
+/** Main screens stay mounted side by side; the side drawer switches between them */
 export default function AppLayout() {
   const { t } = useTranslation()
   const onboarded = useAppStore((state) => state.onboarded)
+  useNotificationSync()
 
   if (!onboarded) return <Redirect href="/welcome" />
 
   return (
-    <Tabs
-      tabBar={(props) => <FunTabBar {...props} emoji={BRAND.tabEmoji} />}
-      screenOptions={{ headerShown: false }}
-    >
-      <Tabs.Screen
-        name="index"
-        options={{ title: t('tabs.home'), tabBarButtonTestID: 'tab-home' }}
-      />
-      <Tabs.Screen name="settings" options={{ title: t('tabs.settings') }} />
-    </Tabs>
+    <View className="flex-1 bg-background">
+      <Tabs tabBar={() => null} screenOptions={{ headerShown: false, animation: 'fade' }}>
+        <Tabs.Screen name="index" options={{ title: t('tabs.focus') }} />
+        <Tabs.Screen name="stats" options={{ title: t('tabs.stats') }} />
+        <Tabs.Screen name="settings" options={{ title: t('tabs.settings') }} />
+      </Tabs>
+      <DrawerHost />
+    </View>
   )
 }

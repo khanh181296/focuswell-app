@@ -24,7 +24,7 @@ export default function WelcomeScreen() {
   const finish = async () => {
     const app = useAppStore.getState()
     if (reminders) {
-      const granted = await enableReminders(appReminders())
+      const granted = await enableReminders(appReminders(new Date(), true))
       app.setRemindersEnabled(granted)
       if (!granted) toast.info(t('settings.remindersDenied'))
     }

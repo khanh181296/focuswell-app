@@ -17,6 +17,15 @@ const tokens = [
   'input',
   'ring',
   'overlay',
+  'ink',
+  'pink',
+  'yellow',
+  'blue',
+  'mint',
+  'lilac',
+  'orange',
+  'star',
+  'violet',
 ]
 
 /** @type {import('tailwindcss').Config} */
@@ -34,8 +43,9 @@ module.exports = {
         lg: '20px',
         xl: '26px',
         '2xl': '32px',
+        '3xl': '40px',
       },
-      // Big sizes default to a 1:1 line height, which clips Nunito and Vietnamese accents
+      // Big sizes default to a 1:1 line height, which clips Vietnamese accents
       fontSize: {
         '4xl': ['36px', { lineHeight: '46px' }],
         '5xl': ['48px', { lineHeight: '62px' }],
@@ -43,10 +53,10 @@ module.exports = {
         '7xl': ['72px', { lineHeight: '92px' }],
       },
       fontFamily: {
-        nunito: ['Nunito_500Medium'],
-        'nunito-semibold': ['Nunito_600SemiBold'],
-        'nunito-bold': ['Nunito_700Bold'],
-        'nunito-black': ['Nunito_800ExtraBold'],
+        outfit: ['Outfit_400Regular'],
+        'outfit-medium': ['Outfit_500Medium'],
+        'outfit-semibold': ['Outfit_600SemiBold'],
+        'outfit-bold': ['Outfit_700Bold'],
       },
     },
   },

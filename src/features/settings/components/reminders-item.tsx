@@ -5,7 +5,7 @@ import { Platform, View } from 'react-native'
 import { toast } from '@/components/feedback'
 import { Icon, Switch, Text } from '@/components/ui'
 import { appReminders, useAppStore } from '@/features/app'
-import { disableReminders, enableReminders } from '@/lib/reminders'
+import { enableReminders } from '@/lib/reminders'
 
 export function RemindersItem() {
   const { t } = useTranslation()
@@ -14,12 +14,12 @@ export function RemindersItem() {
   if (Platform.OS === 'web') return null
 
   const toggle = async (value: boolean) => {
+    // Turning it off only drops the daily nudge; the app layout reschedules the rest
     if (!value) {
       useAppStore.getState().setRemindersEnabled(false)
-      await disableReminders()
       return
     }
-    const granted = await enableReminders(appReminders())
+    const granted = await enableReminders(appReminders(new Date(), true))
     useAppStore.getState().setRemindersEnabled(granted)
     if (!granted) toast.info(t('settings.remindersDenied'))
   }

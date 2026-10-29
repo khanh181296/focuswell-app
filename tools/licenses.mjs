@@ -49,10 +49,10 @@ const rows = Object.keys(pkg.dependencies)
 
 const assets = [
   {
-    name: 'Nunito font',
+    name: 'Outfit font',
     version: '',
     license: 'OFL-1.1',
-    text: readFileSync(path.join(root, 'tools/licenses/Nunito-OFL.txt'), 'utf8').trim(),
+    text: readFileSync(path.join(root, 'tools/licenses/Outfit-OFL.txt'), 'utf8').trim(),
   },
   {
     name: 'Weather data: MET Norway',
@@ -70,4 +70,4 @@ writeFileSync(
 console.info(
   `Wrote ${rows.length + assets.length} notices; without a licence file: ${missing.join(', ') || 'none'}`,
 )
-if (!existsSync(path.join(root, 'tools/licenses/Nunito-OFL.txt'))) process.exitCode = 1
+if (!existsSync(path.join(root, 'tools/licenses/Outfit-OFL.txt'))) process.exitCode = 1

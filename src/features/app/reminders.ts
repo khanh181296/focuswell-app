@@ -1,15 +1,52 @@
 import { BRAND } from '@/brand'
+import { durationMs, nextMode, sessionsOn, useFocusStore } from '@/features/focus'
 import { i18n } from '@/lib/i18n'
-import { dailyReminders } from '@/lib/reminders'
+import { dailyReminders, type Reminder } from '@/lib/reminders'
+import { localDateKey } from '@/lib/utils'
 
-/** The app's daily reminders for the next week, in the current language */
-export const appReminders = (now = new Date()) =>
-  dailyReminders(
-    BRAND.reminderTimes,
+import { useAppStore } from './store'
+
+/** Lets the user know a running timer ran out, including the break that starts on its own after it */
+export function timerReminders(now = new Date()): Reminder[] {
+  const { timer, settings } = useFocusStore.getState()
+  if (timer.status !== 'running' || timer.endAt == null || timer.endAt <= now.getTime()) return []
+  const ends = (mode: typeof timer.mode, at: number): Reminder => ({
+    id: `timer-${mode}-${at}`,
+    date: new Date(at),
+    title: i18n.t(`notify.${mode}Title`),
+    body: i18n.t(`notify.${mode}Body`, {
+      minutes:
+        mode === 'focus'
+          ? settings[nextMode('focus', timer.cycle + 1, settings.longEvery)]
+          : settings.focus,
+    }),
+    url: '/',
+  })
+  const reminders = [ends(timer.mode, timer.endAt)]
+  if (timer.mode === 'focus' && settings.autoBreak) {
+    const breakMode = nextMode('focus', timer.cycle + 1, settings.longEvery)
+    reminders.push(ends(breakMode, timer.endAt + durationMs(breakMode, settings)))
+  }
+  return reminders
+}
+
+/** The daily nudge for the next week; today's is dropped once the user has focused today */
+export function dailyNudges(now = new Date()): Reminder[] {
+  const { settings, sessions } = useFocusStore.getState()
+  const focusedToday = sessionsOn(sessions, localDateKey(now)).length > 0
+  return dailyReminders(
+    [settings.remindAt],
     {
       title: i18n.t('reminders.title', { app: BRAND.name }),
       body: i18n.t('reminders.body', { app: BRAND.name }),
       url: '/',
     },
     now,
-  )
+  ).filter((reminder) => !focusedToday || localDateKey(reminder.date) !== localDateKey(now))
+}
+
+/** Every notification the app should have scheduled right now */
+export const appReminders = (
+  now = new Date(),
+  daily = useAppStore.getState().remindersEnabled,
+): Reminder[] => [...timerReminders(now), ...(daily ? dailyNudges(now) : [])]

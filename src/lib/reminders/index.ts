@@ -1,15 +1,63 @@
 import * as Notifications from 'expo-notifications'
+import { Platform } from 'react-native'
+
+import { kvStorage } from '../storage'
 
 export type Reminder = { id: string; date: Date; title: string; body: string; url: string }
 
+// With the app open, the timer screen rings and celebrates on its own; other reminders still show
 Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowBanner: true,
-    shouldShowList: true,
-    shouldPlaySound: false,
-    shouldSetBadge: false,
-  }),
+  handleNotification: async (notification) => {
+    const timer = notification.request.identifier.startsWith('timer-')
+    return {
+      shouldShowBanner: !timer,
+      shouldShowList: !timer,
+      shouldPlaySound: !timer,
+      shouldSetBadge: false,
+    }
+  },
 })
+
+/** Timers have to be heard: a high-importance channel with the phone's own sound and a buzz */
+const CHANNEL = 'focus-alerts'
+let channelReady: Promise<unknown> | null = null
+const ensureChannel = () => {
+  if (Platform.OS !== 'android') return Promise.resolve()
+  channelReady ??= Notifications.setNotificationChannelAsync(CHANNEL, {
+    name: 'Focus timer',
+    importance: Notifications.AndroidImportance.HIGH,
+    vibrationPattern: [0, 250, 150, 250],
+  }).catch(() => undefined)
+  return channelReady
+}
+
+const ASKED_KEY = 'notifications-asked'
+
+/** Asks for notification permission the first time only; later calls just report the answer */
+export async function askNotificationsOnce() {
+  if (Platform.OS === 'web') return false
+  const { status } = await Notifications.getPermissionsAsync()
+  if (status === 'granted') return true
+  if (kvStorage.getString(ASKED_KEY)) return false
+  kvStorage.setString(ASKED_KEY, new Date().toISOString())
+  return (await Notifications.requestPermissionsAsync()).status === 'granted'
+}
+
+let queue: Promise<unknown> = Promise.resolve()
+
+/** Schedules `reminders` if notifications are allowed, without asking; calls run one at a time */
+export function syncReminders(reminders: Reminder[]) {
+  if (Platform.OS === 'web') return Promise.resolve()
+  queue = queue
+    .then(async () => {
+      const { status } = await Notifications.getPermissionsAsync()
+      if (status !== 'granted') return
+      if (reminders.length === 0) await disableReminders()
+      else await scheduleReminders(reminders)
+    })
+    .catch(() => undefined)
+  return queue
+}
 
 /** Ask for permission (once) and schedule the given reminders. */
 export async function enableReminders(reminders: Reminder[]) {
@@ -22,12 +70,17 @@ export async function enableReminders(reminders: Reminder[]) {
 
 /** Replaces every scheduled reminder with `reminders`, one notification each. */
 export async function scheduleReminders(reminders: Reminder[]) {
+  await ensureChannel()
   await disableReminders()
   for (const reminder of reminders) {
     await Notifications.scheduleNotificationAsync({
       identifier: reminder.id,
       content: { title: reminder.title, body: reminder.body, data: { url: reminder.url } },
-      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: reminder.date },
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.DATE,
+        date: reminder.date,
+        channelId: CHANNEL,
+      },
     })
   }
 }

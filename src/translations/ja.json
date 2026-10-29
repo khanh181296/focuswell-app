@@ -17,7 +17,8 @@
     "servings_other": "{{count}}人分"
   },
   "tabs": {
-    "home": "ホーム",
+    "focus": "集中",
+    "stats": "記録",
     "settings": "設定"
   },
   "settings": {
@@ -32,7 +33,7 @@
       "dark": "ダーク"
     },
     "reminders": "毎日のリマインダー",
-    "remindersHint": "毎日そっとお知らせ",
+    "remindersHint": "1日1回のお知らせ。集中済みの日はお休み",
     "remindersDenied": "通知がオフです。端末の設定でオンにしてください。",
     "privacy": "広告のプライバシー設定",
     "premium": "{{app}} Plus",
@@ -49,8 +50,8 @@
     "about": "このアプリについて"
   },
   "reminders": {
-    "title": "{{app}} ✨",
-    "body": "今日の時間です。タップして開きましょう。"
+    "title": "集中タイムです ⏱️",
+    "body": "短い1セッションで連続記録が続きます。タップして開始。"
   },
   "validation": {
     "required": "必須項目です"
@@ -88,82 +89,10 @@
     "comingSoon": "Plusはストア公開後に利用できます。お待ちいただきありがとうございます！",
     "active": "Plusメンバーです 💛"
   },
-  "body": {
-    "title": "わたしのカロリー",
-    "hint": "あなたのことを少し教えてください。1日に食べる量の目安をご提案します。おいしく食べて、元気に暮らそう。",
-    "sex": "性別",
-    "female": "女性",
-    "male": "男性",
-    "age": "年齢",
-    "weightKg": "体重 (kg)",
-    "weightLb": "体重 (lb)",
-    "heightCm": "身長 (cm)",
-    "heightFt": "身長 (ft)",
-    "heightIn": "(in)",
-    "activity": "どのくらい体を動かしますか？",
-    "activities": {
-      "sedentary": "ほとんど座っている",
-      "light": "軽い運動 週1〜3日",
-      "moderate": "運動 週3〜5日",
-      "active": "激しい運動 週6〜7日",
-      "veryActive": "肉体労働または1日2回の運動"
-    },
-    "goal": "目標",
-    "goals": {
-      "lose": "減量",
-      "maintain": "今のまま",
-      "gain": "増量"
-    },
-    "calculate": "計算する",
-    "invalid": "年齢3〜100、身長80〜230cm、体重10〜250kg",
-    "dailyLabel": "あなたへのおすすめ",
-    "kcalPerDay": "kcal / 日",
-    "snack": "間食",
-    "protein": "たんぱく質",
-    "carbs": "炭水化物",
-    "fat": "脂質",
-    "bmi": {
-      "under": "低体重",
-      "normal": "標準",
-      "over": "過体重",
-      "obese": "肥満"
-    },
-    "water": "水分",
-    "perDay": "1日",
-    "tipsTitle": "役立つ小さな習慣",
-    "tips": {
-      "plate": "お皿の半分は野菜、4分の1はたんぱく質、4分の1はご飯や麺に。",
-      "veg": "毎日いろいろな色の野菜や果物を食べましょう。",
-      "slow": "ゆっくり食べましょう。満腹を感じるまで約20分かかります。",
-      "lose": "1週間に約0.5kgが目安。速すぎると続きません。",
-      "gain": "牛乳、卵、ナッツなどたんぱく質のおやつを足しましょう。"
-    },
-    "edit": "情報を更新",
-    "disclaimer": "健康な成人向けの目安で、医療アドバイスではありません。妊娠中、病気の方、18歳未満の方は医師や管理栄養士にご相談ください。",
-    "fit": {
-      "light": "{{meal}}には軽め (≈{{budget, number}} kcal)",
-      "fits": "{{meal}}にちょうどいい (≈{{budget, number}} kcal)",
-      "hearty": "{{meal}}にはボリューム多め (≈{{budget, number}} kcal)"
-    },
-    "shortcutTitle": "どのくらい食べればいい？",
-    "shortcutSubtitle": "30秒で1日のカロリーを計算",
-    "shortcutTarget": "目標：1日 {{count, number}} kcal",
-    "fitShort": {
-      "light": "軽め",
-      "fits": "ちょうどいい",
-      "hearty": "多め"
-    },
-    "underweightLose": "BMIがすでに標準を下回っているため、減量はおすすめしません。医師や管理栄養士にご相談ください。",
-    "estimateNote": "材料からの推定値です。実際とは異なる場合があります。",
-    "underThree": "3歳未満は小児科医にご相談ください。月齢や授乳によって必要量が変わります。",
-    "growNote": "18歳未満は成長期なので、元気に育つために必要なエネルギーを表示します。体重を変えたいときは、保護者や医師に相談しましょう。",
-    "growing": "成長期",
-    "growingHint": "元気に育つためのエネルギー"
-  },
   "welcome": {
     "languageTitle": "{{app}}へようこそ",
-    "languageHint": "毎日を少し楽にする小さな道具。言語を選んでください。",
-    "remindersHint": "毎日のやさしいリマインダー",
+    "languageHint": "小さくて頼れる集中タイマー。言語を選んでください。",
+    "remindersHint": "まだ集中していない日だけ、1日1回お知らせ",
     "next": "次へ",
     "start": "はじめよう！"
   },
@@ -188,17 +117,150 @@
     "noEmail": "ご意見箱はまだ設定されていません。",
     "noMailApp": "メールアプリが見つかりません。{{email}} までお送りください"
   },
-  "home": {
-    "title": "こんにちは！👋",
-    "hint": "ここが{{app}}のおうちです。Wellbitsのアプリはここから始まります。"
-  },
-  "meals": {
-    "breakfast": "朝ごはん",
-    "lunch": "昼ごはん",
-    "dinner": "夜ごはん"
-  },
   "about": {
     "version": "バージョン {{version}}",
     "madeBy": "Wellbits Studio が 💛 をこめて制作"
+  },
+  "units": {
+    "h": "時間",
+    "m": "分"
+  },
+  "focus": {
+    "mode": {
+      "focus": "集中",
+      "short": "短い休憩",
+      "long": "長い休憩"
+    },
+    "label": {
+      "focus": "集中タイム",
+      "short": "短い休憩",
+      "long": "長い休憩"
+    },
+    "timeLeft": "残り {{time}}",
+    "start": "スタート",
+    "pause": "一時停止",
+    "resume": "再開",
+    "reset": "リセット",
+    "skip": "スキップ",
+    "today": "今日",
+    "untilLong_one": "長い休憩まであと{{count}}セッション",
+    "untilLong_other": "長い休憩まであと{{count}}セッション",
+    "longNext": "このセッションの後は{{minutes}}分の長い休憩",
+    "doneAway_one": "離れている間に{{count}}セッション完了。えらい!",
+    "doneAway_other": "離れている間に{{count}}セッション完了。えらい!",
+    "next": {
+      "short": "セッション完了!少し休憩しましょう",
+      "long": "セッション完了!長い休憩をどうぞ",
+      "focus": "セッション完了!"
+    },
+    "backToFocus": "休憩おわり。次のラウンドへ行きますか?",
+    "notifyOff": "通知がオフなので、アプリを閉じるとタイマーが鳴りません。",
+    "dropTitle": "このセッションを破棄しますか?",
+    "dropBody": "ここまでの時間は保存されません。",
+    "drop": "破棄する",
+    "header": "{{period}} · {{time}}",
+    "period": {
+      "morning": "今朝",
+      "afternoon": "今日の午後",
+      "evening": "今夜",
+      "night": "深夜"
+    },
+    "paused": "一時停止中",
+    "starHint": "1セッションごとに星がひとつ灯ります · {{done}}/{{goal}}",
+    "goalReached_one": "目標達成!{{count}}個の星が輝いています",
+    "goalReached_other": "目標達成!{{count}}個の星が輝いています",
+    "breakHint": "画面から目を離して、少し体を伸ばしましょう"
+  },
+  "notify": {
+    "focusTitle": "集中セッション完了 🎉",
+    "focusBody": "{{minutes}}分休憩しましょう。よく頑張りました。",
+    "shortTitle": "休憩おわり ⏱️",
+    "shortBody": "また{{minutes}}分集中しませんか?",
+    "longTitle": "長い休憩おわり ⏱️",
+    "longBody": "新しいラウンド:{{minutes}}分集中しますか?"
+  },
+  "subjects": {
+    "pick": "何に集中しますか?",
+    "none": "テーマなし",
+    "choose": "テーマを選ぶ",
+    "change": "変更",
+    "add": "テーマを追加",
+    "manage": "管理",
+    "title": "テーマ",
+    "edit": "テーマを編集",
+    "emptyTitle": "テーマはまだありません",
+    "emptyBody": "セッションにテーマを付けると時間の使い方が見えます。",
+    "name": "名前",
+    "placeholder": "数学、仕事、ピアノ…",
+    "nameRequired": "名前を付けてください",
+    "saved": "テーマを保存しました",
+    "deleteTitle": "「{{name}}」を削除しますか?",
+    "deleteBody": "過去のセッションは記録に残り、このラベルだけ外れます。",
+    "color": "色",
+    "suggest": {
+      "study": "勉強",
+      "work": "仕事",
+      "reading": "読書",
+      "coding": "プログラミング",
+      "language": "語学",
+      "writing": "執筆",
+      "exam": "試験勉強",
+      "music": "楽器の練習"
+    },
+    "deckHint": "次のカード · スワイプで切り替え",
+    "deckAdd": "次のカード · タップしてテーマを追加",
+    "swipeHint": "左右にスワイプしてテーマを切り替え"
+  },
+  "colors": {
+    "pink": "ピンク",
+    "yellow": "黄色",
+    "blue": "青",
+    "mint": "ミント",
+    "lilac": "ライラック",
+    "orange": "オレンジ"
+  },
+  "stats": {
+    "emptyTitle": "まだセッションがありません",
+    "emptyBody": "最初の集中セッションを終えると、ここに記録が表示されます。",
+    "emptyAction": "集中をはじめる",
+    "today": "今日",
+    "total": {
+      "week": "過去7日間",
+      "month": "過去30日間"
+    },
+    "streak": "連続記録",
+    "best": "最高記録",
+    "days_one": "{{count}}日",
+    "days_other": "{{count}}日",
+    "week": "週",
+    "month": "月",
+    "chartLabel": "1日の集中時間、合計{{time}}",
+    "bySubject": "テーマ別",
+    "recent": "最近のセッション",
+    "deleteTitle": "このセッションを削除しますか?",
+    "deleteBody": "{{minutes}}分が記録から差し引かれます。"
+  },
+  "timerSettings": {
+    "title": "タイマー",
+    "focus": "集中",
+    "short": "短い休憩",
+    "long": "長い休憩",
+    "longEvery": "長い休憩までのセッション数",
+    "dailyGoal": "1日の目標(セッション)",
+    "autoBreak": "休憩を自動で開始",
+    "autoBreakHint": "セッションが終わるとすぐ休憩が始まります",
+    "autoFocus": "集中を自動で開始",
+    "autoFocusHint": "休憩が終わると次のセッションが始まります",
+    "keepAwake": "画面をつけたままにする",
+    "keepAwakeHint": "タイマーを画面に表示している間",
+    "remindAt": "お知らせ時刻",
+    "less": "減らす",
+    "more": "増やす"
+  },
+  "drawer": {
+    "tagline": "星空の下で集中",
+    "open": "メニューを開く",
+    "dawn": "夜明けモードへ",
+    "night": "夜モードへ"
   }
 }

@@ -1,17 +1,16 @@
 import { router } from 'expo-router'
-import { Crown, Music, Volume2 } from 'lucide-react-native'
+import { Crown, Volume2 } from 'lucide-react-native'
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
 
-import { Card, Divider, Icon, ListItem, Switch, Text } from '@/components/ui'
+import { Card, Icon, ListItem, Switch, Text } from '@/components/ui'
 import { usePremium } from '@/features/premium'
 import { useSoundPrefs } from '@/lib/sound'
 
-/** Settings every Wellbits app shares: Plus and sound */
+/** Plus and sound effects; Focuswell has no background music, silence helps focus */
 export function GeneralSection() {
   const { t } = useTranslation()
   const plus = usePremium((state) => state.plus)
-  const music = useSoundPrefs((state) => state.music)
   const effects = useSoundPrefs((state) => state.effects)
 
   return (
@@ -25,21 +24,6 @@ export function GeneralSection() {
         />
       </Card>
       <Card>
-        <View className="min-h-14 flex-row items-center gap-3 px-4 py-3">
-          <Icon as={Music} size={20} color="muted-foreground" />
-          <View className="flex-1">
-            <Text>{t('settings.music')}</Text>
-            <Text variant="caption" tone="muted">
-              {t('settings.musicHint')}
-            </Text>
-          </View>
-          <Switch
-            value={music}
-            onValueChange={(value) => useSoundPrefs.getState().setMusic(value)}
-            accessibilityLabel={t('settings.music')}
-          />
-        </View>
-        <Divider className="ml-12" />
         <View className="min-h-14 flex-row items-center gap-3 px-4 py-3">
           <Icon as={Volume2} size={20} color="muted-foreground" />
           <Text className="flex-1">{t('settings.effects')}</Text>

@@ -25,9 +25,12 @@ function applyColorScheme(preference: ColorSchemePreference) {
   colorScheme.set(preference)
 }
 
+/** Focuswell is a night sky: dark until the user picks otherwise */
+const DEFAULT_PREFERENCE: ColorSchemePreference = 'dark'
+
 const readPreference = (): ColorSchemePreference => {
   const saved = kvStorage.getString(STORAGE_KEYS.colorScheme)
-  return isPreference(saved) ? saved : 'system'
+  return isPreference(saved) ? saved : DEFAULT_PREFERENCE
 }
 
 /** Apply the saved preference on native. Call once at startup, before the first render. */
@@ -53,7 +56,7 @@ export function useWebColorSchemeSync() {
 
 export function useColorSchemePreference() {
   const [saved, setSaved] = useMMKVString(STORAGE_KEYS.colorScheme, kv)
-  const preference: ColorSchemePreference = isPreference(saved) ? saved : 'system'
+  const preference: ColorSchemePreference = isPreference(saved) ? saved : DEFAULT_PREFERENCE
 
   const setPreference = (value: ColorSchemePreference) => {
     setSaved(value)

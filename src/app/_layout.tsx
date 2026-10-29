@@ -3,19 +3,18 @@ import '@/lib/theme/interop'
 import '@/lib/i18n'
 
 import {
-  Nunito_500Medium,
-  Nunito_600SemiBold,
-  Nunito_700Bold,
-  Nunito_800ExtraBold,
+  Outfit_400Regular,
+  Outfit_500Medium,
+  Outfit_600SemiBold,
+  Outfit_700Bold,
   useFonts,
-} from '@expo-google-fonts/nunito'
+} from '@expo-google-fonts/outfit'
 import { type Href, router, Stack, useNavigationContainerRef, usePathname } from 'expo-router'
 import * as SplashScreen from 'expo-splash-screen'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { ErrorFallback } from '@/components/error-fallback'
-import { appReminders, useAppStore } from '@/features/app'
 import { usePremium } from '@/features/premium'
 import { initAds, setAdsEnabled } from '@/lib/ads'
 import { analytics } from '@/lib/analytics'
@@ -23,7 +22,7 @@ import { setupQueryManagers } from '@/lib/api'
 import { initFirebase, startPushNotifications } from '@/lib/firebase'
 import { initMonitoring, navigationIntegration, wrapRoot } from '@/lib/monitoring'
 import { useOtaUpdates } from '@/lib/ota'
-import { onReminderOpened, scheduleReminders } from '@/lib/reminders'
+import { onReminderOpened } from '@/lib/reminders'
 import { initSound } from '@/lib/sound'
 import { loadColorSchemePreference } from '@/lib/theme'
 import { AppProviders } from '@/providers/app-providers'
@@ -42,13 +41,12 @@ function RootLayout() {
   const navigationRef = useNavigationContainerRef()
   const pathname = usePathname()
   const { i18n } = useTranslation()
-  const remindersEnabled = useAppStore((state) => state.remindersEnabled)
   const plus = usePremium((state) => state.plus)
   const [fontsLoaded, fontError] = useFonts({
-    Nunito_500Medium,
-    Nunito_600SemiBold,
-    Nunito_700Bold,
-    Nunito_800ExtraBold,
+    Outfit_400Regular,
+    Outfit_500Medium,
+    Outfit_600SemiBold,
+    Outfit_700Bold,
   })
   useOtaUpdates()
 
@@ -72,11 +70,6 @@ function RootLayout() {
     setAdsEnabled(!plus)
   }, [plus])
 
-  // Roll the reminders forward on every start; text follows the app language
-  useEffect(() => {
-    if (remindersEnabled) void scheduleReminders(appReminders())
-  }, [remindersEnabled, i18n.language])
-
   // A tapped reminder or push opens the screen it points to
   useEffect(() => onReminderOpened((url) => router.push(url as Href)), [])
   useEffect(
@@ -90,7 +83,8 @@ function RootLayout() {
     <AppProviders>
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(app)" />
-        <Stack.Screen name="body" />
+        <Stack.Screen name="subjects" />
+        <Stack.Screen name="subject" />
         <Stack.Screen name="about" />
         <Stack.Screen name="licenses" />
         <Stack.Screen name="feedback" />

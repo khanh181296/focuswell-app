@@ -91,7 +91,7 @@ export default function FeedbackScreen() {
           maxLength={2000}
           placeholder={t('feedback.placeholder')}
           placeholderTextColor={colors['muted-foreground']}
-          className="min-h-36 font-nunito text-base text-foreground"
+          className="min-h-36 font-outfit text-base text-foreground"
           style={{ textAlignVertical: 'top' }}
           accessibilityLabel={t('feedback.placeholder')}
           testID="feedback-note"
