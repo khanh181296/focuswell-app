@@ -45,7 +45,8 @@
     "terms": "利用規約",
     "deleteData": "すべてのデータを削除",
     "deleteDataConfirm": "すべてのデータを削除しますか？",
-    "deleteDataMessage": "この端末のすべてのデータと設定が削除され、元に戻せません。"
+    "deleteDataMessage": "この端末のすべてのデータと設定が削除され、元に戻せません。",
+    "about": "このアプリについて"
   },
   "reminders": {
     "title": "{{app}} ✨",
@@ -195,5 +196,9 @@
     "breakfast": "朝ごはん",
     "lunch": "昼ごはん",
     "dinner": "夜ごはん"
+  },
+  "about": {
+    "version": "バージョン {{version}}",
+    "madeBy": "Wellbits Studio が 💛 をこめて制作"
   }
 }

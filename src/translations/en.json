@@ -46,7 +46,8 @@
     "terms": "Terms of use",
     "deleteData": "Delete all my data",
     "deleteDataConfirm": "Delete all your data?",
-    "deleteDataMessage": "All your data and settings on this phone will be deleted and can't be restored."
+    "deleteDataMessage": "All your data and settings on this phone will be deleted and can't be restored.",
+    "about": "About"
   },
   "reminders": {
     "title": "{{app}} ✨",
@@ -196,5 +197,9 @@
     "breakfast": "Breakfast",
     "lunch": "Lunch",
     "dinner": "Dinner"
+  },
+  "about": {
+    "version": "Version {{version}}",
+    "madeBy": "Made with 💛 by Wellbits Studio"
   }
 }

@@ -46,7 +46,8 @@
     "terms": "Điều khoản sử dụng",
     "deleteData": "Xoá toàn bộ dữ liệu của tôi",
     "deleteDataConfirm": "Xoá toàn bộ dữ liệu?",
-    "deleteDataMessage": "Toàn bộ dữ liệu và cài đặt trên máy này sẽ bị xoá và không khôi phục được."
+    "deleteDataMessage": "Toàn bộ dữ liệu và cài đặt trên máy này sẽ bị xoá và không khôi phục được.",
+    "about": "Giới thiệu"
   },
   "reminders": {
     "title": "{{app}} ✨",
@@ -196,5 +197,9 @@
     "breakfast": "Bữa sáng",
     "lunch": "Bữa trưa",
     "dinner": "Bữa tối"
+  },
+  "about": {
+    "version": "Phiên bản {{version}}",
+    "madeBy": "Được làm với 💛 bởi Wellbits Studio"
   }
 }

@@ -46,7 +46,8 @@
     "terms": "Condiciones de uso",
     "deleteData": "Borrar todos mis datos",
     "deleteDataConfirm": "¿Borrar todos tus datos?",
-    "deleteDataMessage": "Todos tus datos y ajustes de este teléfono se borrarán y no se podrán recuperar."
+    "deleteDataMessage": "Todos tus datos y ajustes de este teléfono se borrarán y no se podrán recuperar.",
+    "about": "Acerca de"
   },
   "reminders": {
     "title": "{{app}} ✨",
@@ -196,5 +197,9 @@
     "breakfast": "Desayuno",
     "lunch": "Almuerzo",
     "dinner": "Cena"
+  },
+  "about": {
+    "version": "Versión {{version}}",
+    "madeBy": "Hecho con 💛 por Wellbits Studio"
   }
 }

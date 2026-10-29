@@ -45,7 +45,8 @@
     "terms": "이용약관",
     "deleteData": "내 데이터 모두 삭제",
     "deleteDataConfirm": "모든 데이터를 삭제할까요?",
-    "deleteDataMessage": "이 휴대폰의 모든 데이터와 설정이 삭제되며 복구할 수 없어요."
+    "deleteDataMessage": "이 휴대폰의 모든 데이터와 설정이 삭제되며 복구할 수 없어요.",
+    "about": "앱 정보"
   },
   "reminders": {
     "title": "{{app}} ✨",
@@ -195,5 +196,9 @@
     "breakfast": "아침",
     "lunch": "점심",
     "dinner": "저녁"
+  },
+  "about": {
+    "version": "버전 {{version}}",
+    "madeBy": "Wellbits Studio가 💛을 담아 만들었어요"
   }
 }
