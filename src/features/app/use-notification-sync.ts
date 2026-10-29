@@ -21,10 +21,12 @@ export function useNotificationSync() {
     void syncReminders(appReminders())
   }, [daily, status, endAt, sessions, settings, i18n.language])
 
-  // A new day brings back today's nudge
+  // Leaving mid-focus starts the keep-the-star countdown (and its warning);
+  // a new day brings back today's nudge
   useEffect(() => {
     const subscription = AppState.addEventListener('change', (state) => {
-      if (state === 'active') void syncReminders(appReminders())
+      if (state === 'background') useFocusStore.getState().leave()
+      if (state === 'background' || state === 'active') void syncReminders(appReminders())
     })
     return () => subscription.remove()
   }, [])

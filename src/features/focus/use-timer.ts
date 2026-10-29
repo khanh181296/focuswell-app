@@ -10,20 +10,28 @@ const KEEP_AWAKE_TAG = 'focus-timer'
 /**
  * Drives the on-screen clock: ticks while running, settles timers that ran out (even while
  * the app was away) and keeps the screen on during a run when the user asked for it.
- * `onFinish` gets the finished runs and whether they ended just now (worth celebrating).
+ * `onFinish` gets the finished runs and whether they ended just now (worth celebrating);
+ * `onDimmed` runs when a focus run was lost because the app was left for too long.
  */
-export function useTimer(onFinish: (finished: Finished[], live: boolean) => void) {
+export function useTimer(
+  onFinish: (finished: Finished[], live: boolean) => void,
+  onDimmed: () => void,
+) {
   const timer = useFocusStore((state) => state.timer)
   const keepAwake = useFocusStore((state) => state.settings.keepAwake)
   const [now, setNow] = useState(() => Date.now())
   const [focused, setFocused] = useState(true)
   const finish = useRef(onFinish)
+  const dim = useRef(onDimmed)
   useEffect(() => {
     finish.current = onFinish
-  }, [onFinish])
+    dim.current = onDimmed
+  }, [onFinish, onDimmed])
 
   const settle = useCallback(() => {
     const current = Date.now()
+    // Coming back too late puts the star out before the run could count
+    if (useFocusStore.getState().comeBack(current) === 'dimmed') dim.current()
     const endAt = useFocusStore.getState().timer.endAt
     const finished = useFocusStore.getState().settle(current)
     setNow(current)

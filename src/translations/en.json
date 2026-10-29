@@ -170,7 +170,16 @@
     "starHint": "Each session lights a star · {{done}}/{{goal}}",
     "goalReached_one": "Goal reached! {{count}} star in the sky",
     "goalReached_other": "Goal reached! {{count}} stars in the sky",
-    "breakHint": "Look away from the screen and stretch a little"
+    "starOut": "Your star went out: you left the app for too long. Try again, you can do it!",
+    "keepStarHint": "Stay in the app to keep your star lit",
+    "tips": {
+      "0": "Look at something 6 metres away for 20 seconds",
+      "1": "Drink a glass of water",
+      "2": "Stand up and stretch your back",
+      "3": "Roll your shoulders and relax your jaw",
+      "4": "Take three slow, deep breaths",
+      "5": "Walk around for a minute"
+    }
   },
   "notify": {
     "focusTitle": "Focus session done 🎉",
@@ -178,7 +187,9 @@
     "shortTitle": "Break over ⏱️",
     "shortBody": "Back to a {{minutes}}-minute focus session?",
     "longTitle": "Long break over ⏱️",
-    "longBody": "Fresh round: {{minutes}} minutes of focus?"
+    "longBody": "Fresh round: {{minutes}} minutes of focus?",
+    "awayTitle": "Come back! Your star is fading ✦",
+    "awayBody": "A few seconds left before this focus session is lost."
   },
   "subjects": {
     "pick": "What are you focusing on?",
@@ -253,7 +264,9 @@
     "keepAwakeHint": "While the timer runs on screen",
     "remindAt": "Reminder time",
     "less": "Less",
-    "more": "More"
+    "more": "More",
+    "keepStar": "Keep the star lit",
+    "keepStarHint": "Leave the app for over 10 seconds while focusing and the star goes out"
   },
   "drawer": {
     "tagline": "Focus under the stars",
@@ -329,6 +342,12 @@
       "ursaMajor": "Ursa Major",
       "scorpius": "Scorpius",
       "draco": "Draco"
-    }
+    },
+    "share": "Share my sky",
+    "shareText": "My Focuswell sky: {{count}}/{{total}} constellations after {{days}} bright days of focus ✦ {{names}}"
+  },
+  "share": {
+    "copied": "Copied, paste it anywhere",
+    "failed": "Could not share right now"
   }
 }

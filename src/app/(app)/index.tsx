@@ -33,7 +33,10 @@ import { maybeShowInterstitial, prepareInterstitial } from '@/lib/ads'
 import { askNotificationsOnce } from '@/lib/reminders'
 import { maybeAskForReview } from '@/lib/review'
 import { playEffect } from '@/lib/sound'
-import { cn, useToday } from '@/lib/utils'
+import { cn, localDateKey, useToday } from '@/lib/utils'
+
+/** Break tips in the translations, shown in turn */
+const BREAK_TIPS = ['0', '1', '2', '3', '4', '5'] as const
 
 /** A run counts as started once it has gone this long; leaving it then asks first */
 const STARTED_MS = 60_000
@@ -95,13 +98,21 @@ export default function FocusScreen() {
     [t],
   )
 
-  const { timer, left } = useTimer(onFinish)
+  const onDimmed = useCallback(() => {
+    void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
+    playEffect('whoosh')
+    toast.error(t('focus.starOut'), 5000)
+  }, [t])
+
+  const { timer, left } = useTimer(onFinish, onDimmed)
   const elapsed = timer.planned - left
   const started = timer.status !== 'idle' && elapsed >= STARTED_MS && timer.mode === 'focus'
   const running = timer.status === 'running'
   useAmbient(settings.ambient, (running && timer.mode === 'focus') || previewing)
 
   const todays = sessionsOn(sessions, today)
+  const dimmed = useFocusStore((state) => state.dimmed)
+  const darkToday = dimmed.filter((run) => localDateKey(new Date(run.at)) === today).length
   const days = streak(sessions)
   const header = t('focus.header', {
     period: t(`focus.period.${periodOfDay(new Date().getHours())}`),
@@ -274,7 +285,7 @@ export default function FocusScreen() {
         </View>
 
         <View className="items-center gap-2">
-          <StarRow done={todays.length} goal={settings.dailyGoal} stamp={stamp} />
+          <StarRow done={todays.length} dark={darkToday} goal={settings.dailyGoal} stamp={stamp} />
           <Text variant="caption" tone="muted" className="text-center">
             {todays.length >= settings.dailyGoal
               ? t('focus.goalReached', { count: todays.length })
@@ -299,10 +310,12 @@ export default function FocusScreen() {
 
         <Text variant="caption" tone="muted" className="text-center">
           {timer.mode !== 'focus'
-            ? t('focus.breakHint')
-            : untilLong === 1
-              ? t('focus.longNext', { minutes: settings.long })
-              : t('focus.untilLong', { count: untilLong })}
+            ? t(`focus.tips.${BREAK_TIPS[(timer.cycle + sessions.length) % BREAK_TIPS.length]!}`)
+            : running && settings.keepStar
+              ? t('focus.keepStarHint')
+              : untilLong === 1
+                ? t('focus.longNext', { minutes: settings.long })
+                : t('focus.untilLong', { count: untilLong })}
         </Text>
       </ScrollView>
       <SubjectSheet ref={sheet} />

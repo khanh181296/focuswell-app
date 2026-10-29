@@ -181,3 +181,42 @@ describe('tasks and bright days', () => {
     expect(store().brightDays).toEqual(['2026-10-29'])
   })
 })
+
+describe('keep the star lit', () => {
+  beforeEach(() => useFocusStore.setState({ awayAt: null, dimmed: [] }))
+
+  it('forgives a quick look away', () => {
+    store().start(T0)
+    store().leave(T0 + MIN)
+    expect(store().comeBack(T0 + MIN + 5000)).toBe('kept')
+    expect(store().timer.status).toBe('running')
+  })
+
+  it('puts the star out after too long away', () => {
+    store().start(T0)
+    store().leave(T0 + 10 * MIN)
+    expect(store().comeBack(T0 + 12 * MIN)).toBe('dimmed')
+    expect(store().timer).toMatchObject({ mode: 'focus', status: 'idle' })
+    expect(store().dimmed[0]).toMatchObject({ minutes: 10 })
+    expect(store().settle(T0 + 30 * MIN)).toEqual([])
+  })
+
+  it('keeps a run that ended before the grace ran out', () => {
+    store().start(T0)
+    store().leave(T0 + 25 * MIN - 2000)
+    expect(store().comeBack(T0 + 60 * MIN)).toBe('kept')
+    expect(store().settle(T0 + 60 * MIN)).toHaveLength(2)
+  })
+
+  it('does nothing when switched off or during a break', () => {
+    store().updateSettings({ keepStar: false })
+    store().start(T0)
+    store().leave(T0 + MIN)
+    expect(store().awayAt).toBeNull()
+    store().updateSettings({ keepStar: true })
+    store().setMode('short')
+    store().start(T0)
+    store().leave(T0 + MIN)
+    expect(store().comeBack(T0 + 3 * MIN)).toBeNull()
+  })
+})

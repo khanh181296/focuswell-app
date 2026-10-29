@@ -170,7 +170,16 @@
     "starHint": "Cada sesión enciende una estrella · {{done}}/{{goal}}",
     "goalReached_one": "¡Meta cumplida! {{count}} estrella en el cielo",
     "goalReached_other": "¡Meta cumplida! {{count}} estrellas en el cielo",
-    "breakHint": "Aparta la vista de la pantalla y estírate un poco"
+    "starOut": "Tu estrella se apagó: saliste de la app demasiado tiempo. ¡Inténtalo de nuevo!",
+    "keepStarHint": "Quédate en la app para mantener tu estrella encendida",
+    "tips": {
+      "0": "Mira algo a 6 metros durante 20 segundos",
+      "1": "Bebe un vaso de agua",
+      "2": "Levántate y estira la espalda",
+      "3": "Gira los hombros y relaja la mandíbula",
+      "4": "Respira lento y hondo tres veces",
+      "5": "Camina un minuto"
+    }
   },
   "notify": {
     "focusTitle": "Sesión de enfoque terminada 🎉",
@@ -178,7 +187,9 @@
     "shortTitle": "Fin de la pausa ⏱️",
     "shortBody": "¿Vuelves a {{minutes}} minutos de enfoque?",
     "longTitle": "Fin de la pausa larga ⏱️",
-    "longBody": "Nueva ronda: ¿{{minutes}} minutos de enfoque?"
+    "longBody": "Nueva ronda: ¿{{minutes}} minutos de enfoque?",
+    "awayTitle": "¡Vuelve! Tu estrella se apaga ✦",
+    "awayBody": "Quedan unos segundos antes de perder esta sesión."
   },
   "subjects": {
     "pick": "¿En qué te enfocas?",
@@ -253,7 +264,9 @@
     "keepAwakeHint": "Mientras el temporizador está en pantalla",
     "remindAt": "Hora del aviso",
     "less": "Menos",
-    "more": "Más"
+    "more": "Más",
+    "keepStar": "Mantener la estrella encendida",
+    "keepStarHint": "Si sales de la app más de 10 segundos al enfocarte, la estrella se apaga"
   },
   "drawer": {
     "tagline": "Enfócate bajo las estrellas",
@@ -329,6 +342,12 @@
       "ursaMajor": "Osa Mayor",
       "scorpius": "Escorpio",
       "draco": "Dragón"
-    }
+    },
+    "share": "Compartir mi cielo",
+    "shareText": "Mi cielo en Focuswell: {{count}}/{{total}} constelaciones tras {{days}} días brillantes ✦ {{names}}"
+  },
+  "share": {
+    "copied": "Copiado, pégalo donde quieras",
+    "failed": "No se pudo compartir ahora"
   }
 }

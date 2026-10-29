@@ -170,7 +170,16 @@
     "starHint": "Mỗi phiên thắp sáng 1 ngôi sao · {{done}}/{{goal}}",
     "goalReached_one": "Đạt mục tiêu! {{count}} ngôi sao đã sáng",
     "goalReached_other": "Đạt mục tiêu! {{count}} ngôi sao đã sáng",
-    "breakHint": "Rời mắt khỏi màn hình và vươn vai một chút nhé"
+    "starOut": "Ngôi sao đã tắt vì bạn rời app quá lâu. Thử lại nhé, bạn làm được mà!",
+    "keepStarHint": "Ở lại trong app để giữ sao sáng",
+    "tips": {
+      "0": "Nhìn ra xa 6 mét trong 20 giây cho mắt nghỉ",
+      "1": "Uống một cốc nước",
+      "2": "Đứng dậy vươn vai, duỗi lưng",
+      "3": "Xoay vai và thả lỏng hàm",
+      "4": "Hít thở thật chậm 3 lần",
+      "5": "Đi lại một chút cho khoẻ chân"
+    }
   },
   "notify": {
     "focusTitle": "Xong phiên tập trung 🎉",
@@ -178,7 +187,9 @@
     "shortTitle": "Hết giờ nghỉ ⏱️",
     "shortBody": "Quay lại tập trung {{minutes}} phút nhé?",
     "longTitle": "Hết giờ nghỉ dài ⏱️",
-    "longBody": "Hiệp mới: tập trung {{minutes}} phút nào?"
+    "longBody": "Hiệp mới: tập trung {{minutes}} phút nào?",
+    "awayTitle": "Quay lại nhanh! Sao sắp tắt ✦",
+    "awayBody": "Chỉ còn vài giây trước khi phiên tập trung này bị mất."
   },
   "subjects": {
     "pick": "Bạn đang tập trung vào gì?",
@@ -253,7 +264,9 @@
     "keepAwakeHint": "Khi đồng hồ đang chạy trên màn hình",
     "remindAt": "Giờ nhắc",
     "less": "Bớt",
-    "more": "Thêm"
+    "more": "Thêm",
+    "keepStar": "Giữ sao sáng",
+    "keepStarHint": "Rời app quá 10 giây khi đang tập trung là sao tắt"
   },
   "drawer": {
     "tagline": "Tập trung dưới bầu trời sao",
@@ -329,6 +342,12 @@
       "ursaMajor": "Đại Hùng",
       "scorpius": "Bọ Cạp",
       "draco": "Thiên Long"
-    }
+    },
+    "share": "Chia sẻ bầu trời",
+    "shareText": "Bầu trời Focuswell của mình: {{count}}/{{total}} chòm sao sau {{days}} ngày sáng ✦ {{names}}"
+  },
+  "share": {
+    "copied": "Đã chép, dán vào đâu cũng được",
+    "failed": "Chưa chia sẻ được, thử lại sau nhé"
   }
 }

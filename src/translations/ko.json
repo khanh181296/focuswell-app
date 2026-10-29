@@ -169,7 +169,16 @@
     "starHint": "세션마다 별 하나가 켜져요 · {{done}}/{{goal}}",
     "goalReached_one": "목표 달성! 별 {{count}}개가 빛나요",
     "goalReached_other": "목표 달성! 별 {{count}}개가 빛나요",
-    "breakHint": "화면에서 눈을 떼고 가볍게 스트레칭해요"
+    "starOut": "앱을 너무 오래 떠나 별이 꺼졌어요. 다시 해 봐요, 할 수 있어요!",
+    "keepStarHint": "앱에 머물러 별을 지켜요",
+    "tips": {
+      "0": "6m 떨어진 곳을 20초 동안 바라봐요",
+      "1": "물 한 잔 마셔요",
+      "2": "일어나서 허리를 펴요",
+      "3": "어깨를 돌리고 턱 힘을 빼요",
+      "4": "천천히 깊게 세 번 숨 쉬어요",
+      "5": "1분 정도 걸어요"
+    }
   },
   "notify": {
     "focusTitle": "집중 세션 완료 🎉",
@@ -177,7 +186,9 @@
     "shortTitle": "휴식 끝 ⏱️",
     "shortBody": "다시 {{minutes}}분 집중해 볼까요?",
     "longTitle": "긴 휴식 끝 ⏱️",
-    "longBody": "새 라운드: {{minutes}}분 집중할까요?"
+    "longBody": "새 라운드: {{minutes}}분 집중할까요?",
+    "awayTitle": "돌아와요! 별이 꺼지고 있어요 ✦",
+    "awayBody": "몇 초 뒤면 이번 집중 세션이 사라져요."
   },
   "subjects": {
     "pick": "무엇에 집중하나요?",
@@ -252,7 +263,9 @@
     "keepAwakeHint": "타이머가 화면에서 돌아가는 동안",
     "remindAt": "알림 시간",
     "less": "줄이기",
-    "more": "늘리기"
+    "more": "늘리기",
+    "keepStar": "별 지키기",
+    "keepStarHint": "집중 중 10초 넘게 앱을 떠나면 별이 꺼져요"
   },
   "drawer": {
     "tagline": "별빛 아래에서 집중",
@@ -328,6 +341,12 @@
       "ursaMajor": "큰곰자리",
       "scorpius": "전갈자리",
       "draco": "용자리"
-    }
+    },
+    "share": "내 하늘 공유",
+    "shareText": "나의 Focuswell 하늘: 빛나는 날 {{days}}일, 별자리 {{count}}/{{total}} ✦ {{names}}"
+  },
+  "share": {
+    "copied": "복사했어요, 어디든 붙여 넣으세요",
+    "failed": "지금은 공유할 수 없어요"
   }
 }

@@ -4,7 +4,9 @@ import { createJSONStorage, persist } from 'zustand/middleware'
 import { zustandStorage } from '@/lib/storage'
 
 import {
+  AWAY_GRACE_MS,
   DEFAULT_SETTINGS,
+  type DimmedRun,
   durationMs,
   type Mode,
   nextMode,
@@ -64,6 +66,9 @@ type FocusState = {
   activeTaskId: string | null
   /** Days (YYYY-MM-DD) the daily goal was reached, kept even if the goal changes later */
   brightDays: string[]
+  /** When the app was left during a focus run, if it was */
+  awayAt: number | null
+  dimmed: DimmedRun[]
   start: (now?: number) => void
   pause: (now?: number) => void
   reset: () => void
@@ -86,6 +91,10 @@ type FocusState = {
   deleteTask: (id: string) => void
   /** The task the next focus runs go to; it brings its subject along */
   setActiveTask: (id: string | null) => void
+  /** The app went to the background */
+  leave: (now?: number) => void
+  /** The app is back; a focus run left for too long loses its star */
+  comeBack: (now?: number) => 'dimmed' | 'kept' | null
 }
 
 const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`
@@ -101,6 +110,8 @@ export const useFocusStore = create<FocusState>()(
       tasks: [],
       activeTaskId: null,
       brightDays: [],
+      awayAt: null,
+      dimmed: [],
 
       start: (now = Date.now()) => {
         const { timer, settings } = get()
@@ -115,12 +126,13 @@ export const useFocusStore = create<FocusState>()(
         if (timer.status !== 'running' || timer.endAt == null) return
         set({
           timer: { ...timer, status: 'paused', left: Math.max(0, timer.endAt - now), endAt: null },
+          awayAt: null,
         })
       },
 
       reset: () => {
         const { timer, settings } = get()
-        set({ timer: idle(timer.mode, settings, timer.cycle) })
+        set({ timer: idle(timer.mode, settings, timer.cycle), awayAt: null })
       },
 
       setMode: (mode) => {
@@ -287,6 +299,31 @@ export const useFocusStore = create<FocusState>()(
           tasks: state.tasks.filter((task) => task.id !== id),
           activeTaskId: state.activeTaskId === id ? null : state.activeTaskId,
         })),
+
+      leave: (now = Date.now()) => {
+        const { timer, settings } = get()
+        if (settings.keepStar && timer.status === 'running' && timer.mode === 'focus') {
+          set({ awayAt: now })
+        }
+      },
+
+      comeBack: (now = Date.now()) => {
+        const { awayAt, timer, settings } = get()
+        if (awayAt == null) return null
+        const running = timer.status === 'running' && timer.mode === 'focus' && timer.endAt != null
+        // Back in time, or the run had already ended before the grace was up: nothing lost
+        if (!running || now - awayAt <= AWAY_GRACE_MS || timer.endAt! <= awayAt + AWAY_GRACE_MS) {
+          set({ awayAt: null })
+          return running ? 'kept' : null
+        }
+        const minutes = Math.round((awayAt - (timer.endAt! - timer.planned)) / 60_000)
+        set((state) => ({
+          awayAt: null,
+          timer: idle('focus', settings, timer.cycle),
+          dimmed: [...state.dimmed, { id: newId(), at: awayAt, minutes }].slice(-MAX_SESSIONS),
+        }))
+        return 'dimmed'
+      },
 
       setActiveTask: (id) =>
         set((state) => {

@@ -28,7 +28,7 @@ export function TimerSettingsSection() {
     />
   )
 
-  const toggle = (key: 'autoBreak' | 'autoFocus' | 'keepAwake') => (
+  const toggle = (key: 'keepStar' | 'autoBreak' | 'autoFocus' | 'keepAwake') => (
     <View className="min-h-14 flex-row items-center gap-3 px-4 py-3">
       <View className="flex-1">
         <Text>{t(`timerSettings.${key}`)}</Text>
@@ -61,6 +61,8 @@ export function TimerSettingsSection() {
         {stepper('dailyGoal', 'count')}
       </Card>
       <Card>
+        {toggle('keepStar')}
+        <Divider className="mx-4" />
         {toggle('autoBreak')}
         <Divider className="mx-4" />
         {toggle('autoFocus')}

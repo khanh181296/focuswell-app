@@ -1,11 +1,13 @@
-import { Lock } from 'lucide-react-native'
+import { Lock, Share2 } from 'lucide-react-native'
 import { useTranslation } from 'react-i18next'
 import { ScrollView, useWindowDimensions, View } from 'react-native'
 
+import { toast } from '@/components/feedback'
 import { NightHeader } from '@/components/night/drawer'
 import { NightSky } from '@/components/night/night-sky'
-import { Card, Icon, Text } from '@/components/ui'
+import { Button, Card, Icon, Text } from '@/components/ui'
 import { ConstellationArt, CONSTELLATIONS, skyProgress, useFocusStore } from '@/features/focus'
+import { shareText } from '@/lib/share'
 import { cn } from '@/lib/utils'
 
 /** The constellation collection: every day the goal is reached brings the next one closer */
@@ -18,6 +20,19 @@ export default function SkyScreen() {
   const art = Math.min(150, (width - 40 - 12) / 2 - 24)
   const previous = next ? (CONSTELLATIONS[CONSTELLATIONS.indexOf(next) - 1]?.days ?? 0) : 0
   const progress = next ? (brightDays - previous) / (next.days - previous) : 1
+
+  const share = async () => {
+    const names = unlocked.map((item) => t(`sky.names.${item.id}`)).join(', ')
+    const message = t('sky.shareText', {
+      count: unlocked.length,
+      total: CONSTELLATIONS.length,
+      days: brightDays,
+      names: names || '—',
+    })
+    const result = await shareText(message)
+    if (result === 'copied') toast.success(t('share.copied'))
+    if (result === 'failed') toast.error(t('share.failed'))
+  }
 
   return (
     <View className="flex-1 bg-background">
@@ -46,6 +61,16 @@ export default function SkyScreen() {
             </View>
           ) : (
             <Text className="text-star">{t('sky.all')}</Text>
+          )}
+          {unlocked.length > 0 && (
+            <Button
+              variant="secondary"
+              size="sm"
+              icon={Share2}
+              label={t('sky.share')}
+              className="self-start"
+              onPress={() => void share()}
+            />
           )}
         </Card>
 

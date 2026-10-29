@@ -66,6 +66,8 @@ export type TimerSettings = {
   /** Daily nudge time, "HH:MM" */
   remindAt: string
   ambient: Ambient
+  /** Leaving the app mid-focus puts the star out */
+  keepStar: boolean
 }
 
 export const DEFAULT_SETTINGS: TimerSettings = {
@@ -79,7 +81,14 @@ export const DEFAULT_SETTINGS: TimerSettings = {
   keepAwake: true,
   remindAt: '19:00',
   ambient: 'off',
+  keepStar: true,
 }
+
+/** How long the app may be left during a focus run before its star goes out */
+export const AWAY_GRACE_MS = 10_000
+
+/** A focus run lost by leaving the app; it shows as a dark star for that day */
+export type DimmedRun = { id: string; at: number; minutes: number }
 
 /** Allowed ranges and steps for the settings steppers */
 export const LIMITS = {

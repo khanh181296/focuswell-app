@@ -169,7 +169,16 @@
     "starHint": "每完成一段就点亮一颗星 · {{done}}/{{goal}}",
     "goalReached_one": "目标达成!{{count}} 颗星已点亮",
     "goalReached_other": "目标达成!{{count}} 颗星已点亮",
-    "breakHint": "把视线移开屏幕,稍微伸展一下"
+    "starOut": "你离开应用太久,星星熄灭了。再试一次,你可以的!",
+    "keepStarHint": "留在应用里,让星星一直亮着",
+    "tips": {
+      "0": "望向 6 米外 20 秒,让眼睛休息",
+      "1": "喝一杯水",
+      "2": "站起来伸展一下背部",
+      "3": "转转肩膀,放松下巴",
+      "4": "慢慢深呼吸三次",
+      "5": "走动一分钟"
+    }
   },
   "notify": {
     "focusTitle": "专注完成 🎉",
@@ -177,7 +186,9 @@
     "shortTitle": "休息结束 ⏱️",
     "shortBody": "再专注 {{minutes}} 分钟?",
     "longTitle": "长休息结束 ⏱️",
-    "longBody": "新一轮:专注 {{minutes}} 分钟?"
+    "longBody": "新一轮:专注 {{minutes}} 分钟?",
+    "awayTitle": "快回来!星星要熄灭了 ✦",
+    "awayBody": "再过几秒,这段专注就会失效。"
   },
   "subjects": {
     "pick": "你在专注什么?",
@@ -252,7 +263,9 @@
     "keepAwakeHint": "计时器在屏幕上运行时",
     "remindAt": "提醒时间",
     "less": "减少",
-    "more": "增加"
+    "more": "增加",
+    "keepStar": "守护星光",
+    "keepStarHint": "专注时离开应用超过 10 秒,星星就会熄灭"
   },
   "drawer": {
     "tagline": "在星空下专注",
@@ -328,6 +341,12 @@
       "ursaMajor": "大熊座",
       "scorpius": "天蝎座",
       "draco": "天龙座"
-    }
+    },
+    "share": "分享我的星空",
+    "shareText": "我的 Focuswell 星空:{{days}} 个闪亮日,点亮 {{count}}/{{total}} 个星座 ✦ {{names}}"
+  },
+  "share": {
+    "copied": "已复制,可以粘贴到任何地方",
+    "failed": "暂时无法分享"
   }
 }
