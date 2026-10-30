@@ -3,12 +3,12 @@ import '@/lib/theme/interop'
 import '@/lib/i18n'
 
 import {
-  Outfit_400Regular,
-  Outfit_500Medium,
-  Outfit_600SemiBold,
-  Outfit_700Bold,
+  Lexend_400Regular,
+  Lexend_500Medium,
+  Lexend_600SemiBold,
+  Lexend_700Bold,
   useFonts,
-} from '@expo-google-fonts/outfit'
+} from '@expo-google-fonts/lexend'
 import { type Href, router, Stack, useNavigationContainerRef, usePathname } from 'expo-router'
 import * as SplashScreen from 'expo-splash-screen'
 import { useEffect } from 'react'
@@ -43,10 +43,10 @@ function RootLayout() {
   const { i18n } = useTranslation()
   const plus = usePremium((state) => state.plus)
   const [fontsLoaded, fontError] = useFonts({
-    Outfit_400Regular,
-    Outfit_500Medium,
-    Outfit_600SemiBold,
-    Outfit_700Bold,
+    Lexend_400Regular,
+    Lexend_500Medium,
+    Lexend_600SemiBold,
+    Lexend_700Bold,
   })
   useOtaUpdates()
 
